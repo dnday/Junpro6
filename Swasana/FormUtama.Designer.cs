@@ -23,6 +23,7 @@
             lblUser = new Label();
             btnCekCuaca = new Button();
             btnRiwayat = new Button();
+            btnGempa = new Button();
             btnTentang = new Button();
             btnGantiPassword = new Button();
             btnKeluar = new Button();
@@ -113,6 +114,26 @@
             btnRiwayat.UseVisualStyleBackColor = false;
             btnRiwayat.Click += btnRiwayat_Click;
             //
+            // btnGempa
+            //
+            btnGempa.BackColor = Color.White;
+            btnGempa.Cursor = Cursors.Hand;
+            btnGempa.FlatAppearance.BorderColor = Color.FromArgb(200, 212, 219);
+            btnGempa.FlatStyle = FlatStyle.Flat;
+            btnGempa.Font = new Font("Segoe UI", 10F);
+            btnGempa.ForeColor = Color.FromArgb(28, 43, 54);
+            btnGempa.ImageAlign = ContentAlignment.MiddleLeft;
+            btnGempa.Location = new Point(24, 280);
+            btnGempa.Name = "btnGempa";
+            btnGempa.Padding = new Padding(10, 0, 0, 0);
+            btnGempa.Size = new Size(372, 64);
+            btnGempa.TabIndex = 3;
+            btnGempa.Text = "Gempa terkini\r\nGempa terbaru dan gempa M5+ dari BMKG";
+            btnGempa.TextAlign = ContentAlignment.MiddleLeft;
+            btnGempa.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnGempa.UseVisualStyleBackColor = false;
+            btnGempa.Click += btnGempa_Click;
+            //
             // btnTentang
             //
             btnTentang.BackColor = Color.White;
@@ -121,10 +142,10 @@
             btnTentang.FlatStyle = FlatStyle.Flat;
             btnTentang.Font = new Font("Segoe UI", 9.75F);
             btnTentang.ForeColor = Color.FromArgb(15, 76, 92);
-            btnTentang.Location = new Point(24, 292);
+            btnTentang.Location = new Point(24, 368);
             btnTentang.Name = "btnTentang";
             btnTentang.Size = new Size(116, 34);
-            btnTentang.TabIndex = 3;
+            btnTentang.TabIndex = 4;
             btnTentang.Text = "Tentang";
             btnTentang.UseVisualStyleBackColor = false;
             btnTentang.Click += btnTentang_Click;
@@ -137,10 +158,10 @@
             btnGantiPassword.FlatStyle = FlatStyle.Flat;
             btnGantiPassword.Font = new Font("Segoe UI", 9.75F);
             btnGantiPassword.ForeColor = Color.FromArgb(15, 76, 92);
-            btnGantiPassword.Location = new Point(152, 292);
+            btnGantiPassword.Location = new Point(152, 368);
             btnGantiPassword.Name = "btnGantiPassword";
             btnGantiPassword.Size = new Size(116, 34);
-            btnGantiPassword.TabIndex = 4;
+            btnGantiPassword.TabIndex = 5;
             btnGantiPassword.Text = "Ganti password";
             btnGantiPassword.UseVisualStyleBackColor = false;
             btnGantiPassword.Click += btnGantiPassword_Click;
@@ -153,10 +174,10 @@
             btnKeluar.FlatStyle = FlatStyle.Flat;
             btnKeluar.Font = new Font("Segoe UI", 9.75F);
             btnKeluar.ForeColor = Color.FromArgb(15, 76, 92);
-            btnKeluar.Location = new Point(280, 292);
+            btnKeluar.Location = new Point(280, 368);
             btnKeluar.Name = "btnKeluar";
             btnKeluar.Size = new Size(116, 34);
-            btnKeluar.TabIndex = 5;
+            btnKeluar.TabIndex = 6;
             btnKeluar.Text = "Keluar";
             btnKeluar.UseVisualStyleBackColor = false;
             btnKeluar.Click += btnKeluar_Click;
@@ -166,10 +187,11 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(243, 246, 248);
-            ClientSize = new Size(420, 350);
+            ClientSize = new Size(420, 426);
             Controls.Add(btnKeluar);
             Controls.Add(btnTentang);
             Controls.Add(btnGantiPassword);
+            Controls.Add(btnGempa);
             Controls.Add(btnRiwayat);
             Controls.Add(btnCekCuaca);
             Controls.Add(pnlHeader);
@@ -192,6 +214,7 @@
         private Label lblUser;
         private Button btnCekCuaca;
         private Button btnRiwayat;
+        private Button btnGempa;
         private Button btnTentang;
         private Button btnGantiPassword;
         private Button btnKeluar;

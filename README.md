@@ -39,6 +39,9 @@ Aplikasi cuaca pada umumnya hanya menampilkan angka mentah (suhu, kelembapan, cu
 | Lokasi favorit | Simpan lokasi dengan tombol ☆, cek cuacanya sekali klik |
 | Prakiraan | Per jam (8 jam) dan 7 hari ke depan |
 | Status risiko | Aman / Waspada / Bahaya dari 6 aturan berbasis BMKG, WHO, NOAA, dan US EPA, termasuk peringatan dini resmi BMKG, ditampilkan beserta nilai yang dinilai |
+| Gempa terkini | Gempa terbaru dan 15 gempa M5+ terakhir dari data terbuka BMKG |
+| Notifikasi Windows | Selama aplikasi terbuka, lokasi favorit dan gempa BMKG diperiksa tiap 15 menit; muncul notifikasi kalau status favorit menjadi Waspada/Bahaya atau ada gempa M5+ baru |
+| Akun | Login dengan password (hash PBKDF2) dan menu ganti password |
 | Saran tindakan | Kartu saran per kategori (aktivitas, kesehatan, perlindungan diri) |
 | Riwayat | Semua pengecekan tersimpan, bisa dicari per lokasi dan disaring per status, dengan grafik tren suhu harian dan ekspor ke CSV |
 | Database | PostgreSQL lokal atau database online (Supabase, cukup tempel URI); database dan tabel dibuat otomatis |

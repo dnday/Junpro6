@@ -67,7 +67,9 @@ Skema SQL lengkap ada di `swasana_schema.sql` jika ingin dijalankan manual lewat
 ## 4. Cara pakai
 
 1. **Masuk**: ketik username dan password lalu **Masuk**. Kalau username belum terdaftar, muncul konfirmasi untuk membuat akun baru (pilih **Tidak** kalau hanya salah ketik); password yang diketik menjadi password akun itu (minimal 6 karakter). Akun lama yang belum punya password akan memakai password yang diketik saat masuk berikutnya. Setiap akun punya riwayat sendiri. Password bisa diganti lewat **Ganti password** di menu utama.
-2. **Menu**: pilih **Cek cuaca**, **Riwayat**, **Tentang SWASANA**, atau **Keluar**.
+2. **Menu**: pilih **Cek cuaca**, **Riwayat**, **Gempa terkini**, **Tentang**, **Ganti password**, atau **Keluar**.
+   - **Gempa terkini** menampilkan gempa terbaru (termasuk potensi tsunami dan daerah yang merasakan) serta 15 gempa M5+ terakhir dari BMKG.
+   - Selama menu utama terbuka, SWASANA memeriksa lokasi favorit dan gempa BMKG sesaat setelah masuk lalu tiap 15 menit. Notifikasi Windows muncul kalau status favorit berubah menjadi Waspada/Bahaya atau ada gempa M5+ baru.
 3. **Cek cuaca**:
    - Lokasi yang terakhir Anda cek langsung ditampilkan cuacanya saat halaman dibuka (tidak ditambahkan lagi ke riwayat sampai Anda menekan **Cek cuaca**).
    - Lokasi **favorit** tampil sebagai tombol di bawah kotak lokasi: klik sekali untuk langsung mengecek cuacanya. Tekan **☆** untuk menyimpan lokasi yang sedang dipilih (berubah menjadi ★), tekan lagi untuk menghapusnya. Favorit juga bisa dihapus dengan klik kanan atau tombol **Delete** saat tombolnya terpilih.
