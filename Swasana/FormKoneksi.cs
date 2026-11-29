@@ -15,9 +15,9 @@ namespace Swasana
             Animasi.Hover(btnSimpan, Tema.HoverUtama);
             Animasi.Hover(btnBatal, Tema.HoverSekunder);
 
-            // Tampilkan pengaturan lama (kecuali password) kalau sudah pernah disimpan
+            // Tampilkan pengaturan lama milik pengguna (kecuali password), jangan bocorkan koneksi bawaan
             var lama = DatabaseSetup.LoadConnectionString();
-            if (lama != null)
+            if (lama != null && lama != DatabaseSetup.KoneksiBawaan)
             {
                 var b = new NpgsqlConnectionStringBuilder(lama);
                 tbHost.Text = b.Host;
