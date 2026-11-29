@@ -1,59 +1,61 @@
 erDiagram
-    auth_users ||--o| users : "login (Supabase Auth)"
-    users ||--o{ locations : "memantau"
-    users ||--o{ search_history : "melakukan"
-    locations ||--o{ weather_data : "memiliki"
-    risk_levels ||--o{ weather_data : "mengklasifikasi"
-    risk_levels ||--o{ recommendations : "memicu"
-    weather_data ||--o{ search_history : "dicatat"
+    AUTH_USERS ||--o| USERS : "memiliki profil"
+    USERS ||--o{ LOCATIONS : "memantau"
+    USERS ||--o{ SEARCH_HISTORY : "melakukan"
+    LOCATIONS ||--o{ WEATHER_DATA : "memiliki"
+    RISK_LEVELS ||--o{ WEATHER_DATA : "mengklasifikasi"
+    RISK_LEVELS ||--o{ RECOMMENDATIONS : "memiliki"
+    WEATHER_DATA ||--o{ SEARCH_HISTORY : "dicatat dalam"
 
-    users {
-        SERIAL user_id PK
-        VARCHAR_50 username UK "unik"
-        TIMESTAMP created_at
-        UUID auth_id FK,UK "akun Supabase Auth"
+    AUTH_USERS["auth.users (Supabase Auth)"] {
+        uuid id PK
+        varchar email UK "username@swasana.app"
+        varchar encrypted_password "hash bcrypt"
     }
-    auth_users {
-        UUID id PK "dikelola Supabase Auth"
-        VARCHAR email "username@swasana.app"
-        VARCHAR encrypted_password "hash bcrypt"
+    USERS["users"] {
+        serial user_id PK
+        varchar(50) username UK
+        timestamp created_at
+        uuid auth_id FK, UK "ke auth.users(id)"
     }
-    locations {
-        SERIAL location_id PK
-        INTEGER user_id FK
-        VARCHAR_100 city_name
-        DECIMAL_9_6 latitude "-90 s.d. 90"
-        DECIMAL_9_6 longitude "-180 s.d. 180"
-        BOOLEAN is_favorite "lokasi favorit"
+    LOCATIONS["locations"] {
+        serial location_id PK
+        integer user_id FK "ke users"
+        varchar(100) city_name
+        decimal(9,6) latitude "-90 s.d. 90"
+        decimal(9,6) longitude "-180 s.d. 180"
+        boolean is_favorite
     }
-    risk_levels {
-        SMALLSERIAL risk_id PK "1 Aman, 2 Waspada, 3 Bahaya"
-        VARCHAR_20 level_name UK
-        CHAR_7 color_code
-        DECIMAL_5_2 min_temperature
-        DECIMAL_6_2 min_rainfall
-        DECIMAL_5_2 min_wind_speed
+    RISK_LEVELS["risk_levels"] {
+        smallserial risk_id PK "1 Aman, 2 Waspada, 3 Bahaya"
+        varchar(20) level_name UK
+        char(7) color_code
+        decimal(5,2) min_temperature
+        decimal(6,2) min_rainfall
+        decimal(5,2) min_wind_speed
     }
-    recommendations {
-        SERIAL rec_id PK
-        SMALLINT risk_id FK
-        TEXT action_text
-        VARCHAR_30 category "aktivitas, kesehatan, perlindungan diri"
+    RECOMMENDATIONS["recommendations"] {
+        serial rec_id PK
+        smallint risk_id FK "ke risk_levels"
+        varchar(40) rule_name "aturan pemicu"
+        varchar(30) category
+        text action_text
+        varchar(20) source "WHO, NWS, EPA, BNPB, BMKG"
     }
-    weather_data {
-        BIGSERIAL weather_id PK
-        INTEGER location_id FK
-        SMALLINT risk_id FK
-        DECIMAL_5_2 temperature
-        DECIMAL_5_2 humidity "0 s.d. 100"
-        DECIMAL_5_2 wind_speed
-        DECIMAL_6_2 rainfall
-        TIMESTAMP recorded_at
+    WEATHER_DATA["weather_data"] {
+        bigserial weather_id PK
+        integer location_id FK "ke locations"
+        smallint risk_id FK "ke risk_levels"
+        decimal(5,2) temperature
+        decimal(5,2) humidity "0 s.d. 100"
+        decimal(5,2) wind_speed
+        decimal(6,2) rainfall
+        timestamp recorded_at
     }
-    search_history {
-        BIGSERIAL history_id PK
-        INTEGER user_id FK
-        BIGINT weather_id FK
-        TIMESTAMP searched_at
-        VARCHAR_255 note
+    SEARCH_HISTORY["search_history"] {
+        bigserial history_id PK
+        integer user_id FK "ke users"
+        bigint weather_id FK "ke weather_data"
+        timestamp searched_at
+        varchar(255) note
     }

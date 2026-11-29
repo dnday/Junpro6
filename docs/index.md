@@ -120,6 +120,18 @@ Aturan suhu udara saja (di atas 33/35 °C) dihapus karena ambang itu tidak ada d
 9. Badan Meteorologi, Klimatologi, dan Geofisika. (2022). *Peraturan BMKG Nomor 9 Tahun 2022 tentang Peringatan Dini Cuaca Ekstrem*. Data: https://www.bmkg.go.id/alerts/nowcast/id
 10. OASIS. (2010). *Common Alerting Protocol Version 1.2*. OASIS Standard. http://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html
 
+### Saran tindakan
+
+Saran ditampilkan untuk setiap aturan yang terpicu, sesuai level aturan itu sendiri, dan setiap kartu mencantumkan sumbernya. Isinya ada di `database/saran_resmi.sql`.
+
+| Aturan | Sumber saran |
+|---|---|
+| Curah hujan, hujan dan angin | BNPB: imbauan kesiapsiagaan bencana hidrometeorologi basah (jauhi pohon besar dan papan reklame, bersihkan saluran air, mengungsi bila hujan lebat berlangsung lama di daerah rawan) |
+| Indeks UV | WHO: *Radiation: The ultraviolet (UV) index* dan [3] (UV 8 ke atas: hindari luar ruangan siang hari, cari teduh, baju, tabir surya, dan topi wajib) |
+| Heat index | U.S. National Weather Service: *Heat Safety* (minum air meski tidak haus, ruangan sejuk/ber-AC, pakaian ringan, periksa lansia dan anak) |
+| Kualitas udara | U.S. EPA AirNow: pernyataan kehati-hatian AQI dan [7] (101–150: kelompok sensitif mengurangi aktivitas berat dan lama; mulai 151: kelompok sensitif menghindari, semua orang mengurangi) |
+| Peringatan dini BMKG | [9]: ikuti arahan BMKG dan BPBD setempat selama peringatan berlaku |
+
 ## Aplikasi sejenis
 
 | Aplikasi | Yang ditawarkan | Kekurangan | Keunggulan SWASANA |

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1050" viewBox="0 0 1520 1050" font-family="Segoe UI, Arial" font-size="18">
+<defs><marker id="p" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#333" stroke-width="1.5"/></marker></defs>
+<rect width="1520" height="1050" fill="white"/>
+<rect x="300" y="30" width="860" height="980" fill="#fbfcfd" stroke="#333" stroke-width="2"/>
+<text x="316" y="60" font-weight="bold" font-size="20">Sistem SWASANA</text>
+<line x1="178" y1="520" x2="410.0" y2="100.0" stroke="#555" stroke-width="1.6"/>
+<line x1="178" y1="520" x2="410.0" y2="190.0" stroke="#555" stroke-width="1.6"/>
+<line x1="178" y1="520" x2="410.0" y2="280.0" stroke="#555" stroke-width="1.6"/>
+<line x1="178" y1="520" x2="410.0" y2="380.0" stroke="#555" stroke-width="1.6"/>
+<line x1="178" y1="520" x2="410.0" y2="480.0" stroke="#555" stroke-width="1.6"/>
+<line x1="178" y1="520" x2="410.0" y2="600.0" stroke="#555" stroke-width="1.6"/>
+<line x1="178" y1="520" x2="410.0" y2="840.0" stroke="#555" stroke-width="1.6"/>
+<line x1="178" y1="520" x2="410.0" y2="940.0" stroke="#555" stroke-width="1.6"/>
+<line x1="1322" y1="230" x2="710.0" y2="100.0" stroke="#555" stroke-width="1.6"/>
+<line x1="1322" y1="230" x2="710.0" y2="190.0" stroke="#555" stroke-width="1.6"/>
+<line x1="1322" y1="230" x2="710.0" y2="280.0" stroke="#555" stroke-width="1.6"/>
+<line x1="1322" y1="230" x2="710.0" y2="380.0" stroke="#555" stroke-width="1.6"/>
+<line x1="1322" y1="600" x2="710.0" y2="600.0" stroke="#555" stroke-width="1.6"/>
+<line x1="1322" y1="600" x2="1090.0" y2="690.0" stroke="#555" stroke-width="1.6"/>
+<line x1="1322" y1="890" x2="1090.0" y2="790.0" stroke="#555" stroke-width="1.6"/>
+<line x1="1322" y1="890" x2="710.0" y2="840.0" stroke="#555" stroke-width="1.6"/>
+<line x1="1322" y1="890" x2="710.0" y2="940.0" stroke="#555" stroke-width="1.6"/>
+<line x1="657.9" y1="574.2" x2="842.1" y2="525.8" stroke="#333" stroke-width="1.6" stroke-dasharray="8,6" marker-end="url(#p)"/>
+<text x="750.0" y="542.0" text-anchor="middle" font-size="15" fill="#333" paint-order="stroke" stroke="white" stroke-width="5">«include»</text>
+<line x1="663.7" y1="624.6" x2="836.3" y2="665.4" stroke="#333" stroke-width="1.6" stroke-dasharray="8,6" marker-end="url(#p)"/>
+<text x="750.0" y="637.0" text-anchor="middle" font-size="15" fill="#333" paint-order="stroke" stroke="white" stroke-width="5">«include»</text>
+<line x1="621.9" y1="631.0" x2="878.1" y2="759.0" stroke="#333" stroke-width="1.6" stroke-dasharray="8,6" marker-end="url(#p)"/>
+<text x="750.0" y="687.0" text-anchor="middle" font-size="15" fill="#333" paint-order="stroke" stroke="white" stroke-width="5">«include»</text>
+<line x1="560.0" y1="686.0" x2="560.0" y2="634.0" stroke="#333" stroke-width="1.6" stroke-dasharray="8,6" marker-end="url(#p)"/>
+<text x="560.0" y="652.0" text-anchor="middle" font-size="15" fill="#333" paint-order="stroke" stroke="white" stroke-width="5">«extend»</text>
+<line x1="798.3" y1="398.8" x2="701.7" y2="391.2" stroke="#333" stroke-width="1.6" stroke-dasharray="8,6" marker-end="url(#p)"/>
+<text x="750.0" y="387.0" text-anchor="middle" font-size="15" fill="#333" paint-order="stroke" stroke="white" stroke-width="5">«extend»</text>
+<line x1="560.0" y1="514.0" x2="560.0" y2="566.0" stroke="#333" stroke-width="1.6" stroke-dasharray="8,6" marker-end="url(#p)"/>
+<text x="560.0" y="532.0" text-anchor="middle" font-size="15" fill="#333" paint-order="stroke" stroke="white" stroke-width="5">«extend»</text>
+<ellipse cx="560" cy="100" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="560" y="106" text-anchor="middle">Masuk / daftar akun</text>
+<ellipse cx="560" cy="190" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="560" y="196" text-anchor="middle">Ganti password</text>
+<ellipse cx="560" cy="280" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="560" y="286" text-anchor="middle">Kelola lokasi favorit</text>
+<ellipse cx="560" cy="380" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="560" y="386" text-anchor="middle">Lihat riwayat dan grafik tren</text>
+<ellipse cx="560" cy="480" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="560" y="486" text-anchor="middle">Lihat prakiraan per jam / 7 hari</text>
+<ellipse cx="560" cy="600" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="560" y="606" text-anchor="middle">Cek cuaca dan status risiko</text>
+<ellipse cx="560" cy="720" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="560" y="726" text-anchor="middle">Pakai lokasi perangkat</text>
+<ellipse cx="560" cy="840" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="560" y="846" text-anchor="middle">Lihat gempa terkini</text>
+<ellipse cx="560" cy="940" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="560" y="946" text-anchor="middle">Terima notifikasi risiko</text>
+<ellipse cx="940" cy="410" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="940" y="416" text-anchor="middle">Ekspor riwayat ke CSV</text>
+<ellipse cx="940" cy="500" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="940" y="506" text-anchor="middle">Lihat saran tindakan</text>
+<ellipse cx="940" cy="690" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="940" y="696" text-anchor="middle">Cari lokasi</text>
+<ellipse cx="940" cy="790" rx="150" ry="34" fill="#e8f1f4" stroke="#0f4c5c" stroke-width="2"/>
+<text x="940" y="796" text-anchor="middle">Cek peringatan dini</text>
+<g stroke="#222" stroke-width="2.5" fill="none"><circle cx="150" cy="462" r="16" fill="white"/><line x1="150" y1="478" x2="150" y2="528"/><line x1="122" y1="498" x2="178" y2="498"/><line x1="150" y1="528" x2="128" y2="568"/><line x1="150" y1="528" x2="172" y2="568"/></g>
+<text x="150" y="596" text-anchor="middle" font-size="17" font-weight="bold">Pengguna</text>
+<g stroke="#222" stroke-width="2.5" fill="none"><circle cx="1350" cy="172" r="16" fill="white"/><line x1="1350" y1="188" x2="1350" y2="238"/><line x1="1322" y1="208" x2="1378" y2="208"/><line x1="1350" y1="238" x2="1328" y2="278"/><line x1="1350" y1="238" x2="1372" y2="278"/></g>
+<text x="1350" y="306" text-anchor="middle" font-size="17" font-weight="bold">Supabase</text>
+<text x="1350" y="327" text-anchor="middle" font-size="15" font-weight="normal">(Auth + REST API)</text>
+<text x="1350" y="348" text-anchor="middle" font-size="15" font-weight="normal">«system»</text>
+<g stroke="#222" stroke-width="2.5" fill="none"><circle cx="1350" cy="542" r="16" fill="white"/><line x1="1350" y1="558" x2="1350" y2="608"/><line x1="1322" y1="578" x2="1378" y2="578"/><line x1="1350" y1="608" x2="1328" y2="648"/><line x1="1350" y1="608" x2="1372" y2="648"/></g>
+<text x="1350" y="676" text-anchor="middle" font-size="17" font-weight="bold">Open-Meteo API</text>
+<text x="1350" y="697" text-anchor="middle" font-size="15" font-weight="normal">«system»</text>
+<g stroke="#222" stroke-width="2.5" fill="none"><circle cx="1350" cy="832" r="16" fill="white"/><line x1="1350" y1="848" x2="1350" y2="898"/><line x1="1322" y1="868" x2="1378" y2="868"/><line x1="1350" y1="898" x2="1328" y2="938"/><line x1="1350" y1="898" x2="1372" y2="938"/></g>
+<text x="1350" y="966" text-anchor="middle" font-size="17" font-weight="bold">BMKG</text>
+<text x="1350" y="987" text-anchor="middle" font-size="15" font-weight="normal">«system»</text>
+</svg>
