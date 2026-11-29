@@ -1,8 +1,8 @@
 flowchart LR
     U((Pengguna))
     subgraph S["Sistem SWASANA"]
-        UC1([Masuk / daftar dengan username])
-        UC2([Atur koneksi database])
+        UC1([Masuk / daftar dengan username dan password])
+        UC2([Ganti password])
         UC3([Cari lokasi dengan saran otomatis])
         UC4([Pakai lokasi perangkat])
         UC5([Cek cuaca dan status risiko])
@@ -11,16 +11,23 @@ flowchart LR
         UC8([Kelola lokasi favorit])
         UC9([Lihat riwayat dan grafik tren])
         UC10([Ekspor riwayat ke CSV])
+        UC11([Lihat gempa terkini])
+        UC12([Terima notifikasi Windows])
     end
     API(("Open-Meteo API"))
-    DB(("Database PostgreSQL / Supabase"))
+    BMKG(("BMKG"))
+    DB(("Supabase: Auth + REST API + PostgreSQL"))
 
-    U --- UC1 & UC2 & UC3 & UC4 & UC5 & UC7 & UC8 & UC9 & UC10
+    U --- UC1 & UC2 & UC3 & UC4 & UC5 & UC7 & UC8 & UC9 & UC10 & UC11 & UC12
     UC5 -. include .-> UC6
     UC5 -. include .-> UC3
     UC3 --- API
     UC5 --- API
+    UC5 --- BMKG
+    UC11 --- BMKG
+    UC12 --- BMKG
     UC1 --- DB
+    UC2 --- DB
     UC5 --- DB
     UC8 --- DB
     UC9 --- DB

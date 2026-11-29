@@ -1,4 +1,5 @@
 erDiagram
+    auth_users ||--o| users : "login (Supabase Auth)"
     users ||--o{ locations : "memantau"
     users ||--o{ search_history : "melakukan"
     locations ||--o{ weather_data : "memiliki"
@@ -10,6 +11,12 @@ erDiagram
         SERIAL user_id PK
         VARCHAR_50 username UK "unik"
         TIMESTAMP created_at
+        UUID auth_id FK,UK "akun Supabase Auth"
+    }
+    auth_users {
+        UUID id PK "dikelola Supabase Auth"
+        VARCHAR email "username@swasana.app"
+        VARCHAR encrypted_password "hash bcrypt"
     }
     locations {
         SERIAL location_id PK
