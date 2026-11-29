@@ -1,4 +1,4 @@
-﻿using System.Reflection;
+using System.Reflection;
 using Npgsql;
 
 namespace Swasana.Data;
@@ -118,7 +118,7 @@ public static class DatabaseSetup
         }
     }
 
-    // Keenam tabel SWASANA dan kolom terbaru (is_favorite) sudah ada dan bisa diakses akun ini
+    // Keenam tabel SWASANA dan kolom terbaru (is_favorite, password_hash) sudah ada dan bisa diakses akun ini
     public static bool SkemaLengkap(string connectionString)
     {
         using var db = new NpgsqlConnection(connectionString);
@@ -129,6 +129,8 @@ public static class DatabaseSetup
                       AND table_name IN ('users','locations','risk_levels','recommendations','weather_data','search_history')) = 6
                AND EXISTS (SELECT 1 FROM information_schema.columns
                            WHERE table_schema = 'public' AND table_name = 'locations' AND column_name = 'is_favorite')
+               AND EXISTS (SELECT 1 FROM information_schema.columns
+                           WHERE table_schema = 'public' AND table_name = 'users' AND column_name = 'password_hash')
             """, db);
         return cek.ExecuteScalar() is true;
     }

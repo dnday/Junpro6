@@ -23,6 +23,8 @@ namespace Swasana
             lblTagline = new Label();
             lblUsername = new Label();
             tbUsername = new TextBox();
+            lblPassword = new Label();
+            tbPassword = new TextBox();
             lblInfo = new Label();
             lblPesan = new Label();
             btnLogin = new Button();
@@ -96,24 +98,46 @@ namespace Swasana
             tbUsername.Size = new Size(344, 27);
             tbUsername.TabIndex = 2;
             //
+            // lblPassword
+            //
+            lblPassword.AutoSize = true;
+            lblPassword.Font = new Font("Segoe UI Semibold", 9.75F);
+            lblPassword.ForeColor = Color.FromArgb(28, 43, 54);
+            lblPassword.Location = new Point(28, 184);
+            lblPassword.Name = "lblPassword";
+            lblPassword.Size = new Size(64, 17);
+            lblPassword.TabIndex = 3;
+            lblPassword.Text = "Password";
+            //
+            // tbPassword
+            //
+            tbPassword.BorderStyle = BorderStyle.FixedSingle;
+            tbPassword.Font = new Font("Segoe UI", 11F);
+            tbPassword.Location = new Point(28, 206);
+            tbPassword.MaxLength = 100;
+            tbPassword.Name = "tbPassword";
+            tbPassword.Size = new Size(344, 27);
+            tbPassword.TabIndex = 4;
+            tbPassword.UseSystemPasswordChar = true;
+            //
             // lblInfo
             //
             lblInfo.Font = new Font("Segoe UI", 9F);
             lblInfo.ForeColor = Color.FromArgb(94, 110, 122);
-            lblInfo.Location = new Point(28, 182);
+            lblInfo.Location = new Point(28, 238);
             lblInfo.Name = "lblInfo";
             lblInfo.Size = new Size(344, 18);
-            lblInfo.TabIndex = 3;
-            lblInfo.Text = "Belum punya akun? Ketik username baru, lalu konfirmasi.";
+            lblInfo.TabIndex = 5;
+            lblInfo.Text = "Belum punya akun? Ketik username dan password baru.";
             //
             // lblPesan
             //
             lblPesan.Font = new Font("Segoe UI", 9F);
             lblPesan.ForeColor = Color.FromArgb(198, 40, 40);
-            lblPesan.Location = new Point(28, 204);
+            lblPesan.Location = new Point(28, 260);
             lblPesan.Name = "lblPesan";
             lblPesan.Size = new Size(344, 34);
-            lblPesan.TabIndex = 4;
+            lblPesan.TabIndex = 6;
             //
             // btnLogin
             //
@@ -123,10 +147,10 @@ namespace Swasana
             btnLogin.FlatStyle = FlatStyle.Flat;
             btnLogin.Font = new Font("Segoe UI Semibold", 10F);
             btnLogin.ForeColor = Color.White;
-            btnLogin.Location = new Point(28, 242);
+            btnLogin.Location = new Point(28, 298);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(344, 40);
-            btnLogin.TabIndex = 5;
+            btnLogin.TabIndex = 7;
             btnLogin.Text = "Masuk";
             btnLogin.UseVisualStyleBackColor = false;
             btnLogin.Click += btnLogin_Click;
@@ -139,10 +163,10 @@ namespace Swasana
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.Font = new Font("Segoe UI", 9.75F);
             btnClose.ForeColor = Color.FromArgb(15, 76, 92);
-            btnClose.Location = new Point(272, 298);
+            btnClose.Location = new Point(272, 354);
             btnClose.Name = "btnClose";
             btnClose.Size = new Size(100, 32);
-            btnClose.TabIndex = 7;
+            btnClose.TabIndex = 9;
             btnClose.Text = "Keluar";
             btnClose.UseVisualStyleBackColor = false;
             btnClose.Click += btnClose_Click;
@@ -153,10 +177,10 @@ namespace Swasana
             lnkPengaturan.AutoSize = true;
             lnkPengaturan.Font = new Font("Segoe UI", 9.75F);
             lnkPengaturan.LinkColor = Color.FromArgb(15, 76, 92);
-            lnkPengaturan.Location = new Point(26, 305);
+            lnkPengaturan.Location = new Point(26, 361);
             lnkPengaturan.Name = "lnkPengaturan";
             lnkPengaturan.Size = new Size(140, 17);
-            lnkPengaturan.TabIndex = 6;
+            lnkPengaturan.TabIndex = 8;
             lnkPengaturan.TabStop = true;
             lnkPengaturan.Text = "Atur koneksi database";
             lnkPengaturan.LinkClicked += lnkPengaturan_LinkClicked;
@@ -167,12 +191,14 @@ namespace Swasana
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(243, 246, 248);
-            ClientSize = new Size(400, 350);
+            ClientSize = new Size(400, 406);
             Controls.Add(lnkPengaturan);
             Controls.Add(btnClose);
             Controls.Add(btnLogin);
             Controls.Add(lblPesan);
             Controls.Add(lblInfo);
+            Controls.Add(tbPassword);
+            Controls.Add(lblPassword);
             Controls.Add(tbUsername);
             Controls.Add(lblUsername);
             Controls.Add(pnlHeader);
@@ -196,6 +222,8 @@ namespace Swasana
         private Label lblTagline;
         private Label lblUsername;
         private TextBox tbUsername;
+        private Label lblPassword;
+        private TextBox tbPassword;
         private Label lblInfo;
         private Label lblPesan;
         private Button btnLogin;
