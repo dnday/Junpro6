@@ -113,6 +113,16 @@ namespace Swasana
             return false;
         }
 
+        // Lupa password direset oleh admin lewat Supabase (lihat PANDUAN.md), karena akun tidak memakai email sungguhan
+        private void lnkLupa_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            MessageBox.Show(this,
+                "Hubungi admin SWASANA dan sebutkan username Anda.\n\n" +
+                "Admin akan mengatur password sementara. Setelah masuk dengan password itu, " +
+                "segera ganti lewat menu Ganti password di menu utama.",
+                "Lupa password", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
         private void btnClose_Click(object sender, EventArgs e)
         {
             DialogResult = DialogResult.Cancel;

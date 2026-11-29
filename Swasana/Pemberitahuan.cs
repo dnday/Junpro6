@@ -1,4 +1,4 @@
-using Swasana.Data;
+﻿using Swasana.Data;
 using Swasana.Models;
 using Swasana.Services;
 
@@ -66,7 +66,7 @@ namespace Swasana
                     var g = await GempaBmkg.TerbaruAsync();
                     if (GempaPerluDiberitahu(g, gempaTerakhir))
                     {
-                        pesan.Add($"Gempa M {g.Magnitudo:0.0}, {g.Wilayah}. {g.Potensi}");
+                        pesan.Add($"Gempa M {FormGempa.Mag(g.Magnitudo)}, {g.Wilayah}. {g.Potensi}");
                         gempaTerakhir = g.Waktu;
                     }
                 }

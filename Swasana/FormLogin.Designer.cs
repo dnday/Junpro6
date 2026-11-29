@@ -29,6 +29,7 @@
             lblPesan = new Label();
             btnLogin = new Button();
             btnClose = new Button();
+            lnkLupa = new LinkLabel();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             SuspendLayout();
@@ -170,6 +171,20 @@
             btnClose.UseVisualStyleBackColor = false;
             btnClose.Click += btnClose_Click;
             //
+            // lnkLupa
+            //
+            lnkLupa.ActiveLinkColor = Color.FromArgb(15, 76, 92);
+            lnkLupa.AutoSize = true;
+            lnkLupa.Font = new Font("Segoe UI", 9.75F);
+            lnkLupa.LinkColor = Color.FromArgb(15, 76, 92);
+            lnkLupa.Location = new Point(26, 361);
+            lnkLupa.Name = "lnkLupa";
+            lnkLupa.Size = new Size(100, 17);
+            lnkLupa.TabIndex = 8;
+            lnkLupa.TabStop = true;
+            lnkLupa.Text = "Lupa password?";
+            lnkLupa.LinkClicked += lnkLupa_LinkClicked;
+            //
             // FormLogin
             //
             AcceptButton = btnLogin;
@@ -177,6 +192,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(243, 246, 248);
             ClientSize = new Size(400, 406);
+            Controls.Add(lnkLupa);
             Controls.Add(btnClose);
             Controls.Add(btnLogin);
             Controls.Add(lblPesan);
@@ -212,5 +228,6 @@
         private Label lblPesan;
         private Button btnLogin;
         private Button btnClose;
+        private LinkLabel lnkLupa;
     }
 }
