@@ -1,6 +1,5 @@
-using Swasana.Data;
+﻿using Swasana.Data;
 using Swasana.Models;
-using Swasana.Services;
 
 namespace Swasana
 {
@@ -32,7 +31,7 @@ namespace Swasana
             var tata = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, Dock = DockStyle.Fill, Padding = new Padding(20, 16, 20, 16), AutoSize = true };
             tata.Controls.Add(Judul("Password lama"));
             tata.Controls.Add(tbLama);
-            tata.Controls.Add(Judul($"Password baru (minimal {Sandi.PanjangMinimal} karakter)"));
+            tata.Controls.Add(Judul($"Password baru (minimal {FormLogin.PasswordMinimal} karakter)"));
             tata.Controls.Add(tbBaru);
             tata.Controls.Add(Judul("Ulangi password baru"));
             tata.Controls.Add(tbUlang);
@@ -54,22 +53,23 @@ namespace Swasana
 
         private async void Simpan(object? sender, EventArgs e)
         {
-            if (user.PasswordHash != null && !Sandi.Cocok(tbLama.Text, user.PasswordHash)) { Gagal("Password lama salah.", tbLama); return; }
-            if (tbBaru.Text.Length < Sandi.PanjangMinimal) { Gagal($"Password baru minimal {Sandi.PanjangMinimal} karakter.", tbBaru); return; }
+            if (tbBaru.Text.Length < FormLogin.PasswordMinimal) { Gagal($"Password baru minimal {FormLogin.PasswordMinimal} karakter.", tbBaru); return; }
             if (tbBaru.Text != tbUlang.Text) { Gagal("Ulangan password baru tidak sama.", tbUlang); return; }
 
             btnSimpan.Enabled = false;
             try
             {
-                var hash = Sandi.Hash(tbBaru.Text);
-                await Task.Run(() => new UserRepository(db).SetPassword(user.UserId, hash));
-                user.PasswordHash = hash;
+                string lama = tbLama.Text, baru = tbBaru.Text;
+                // Password lama dicek dengan login ulang ke Supabase Auth, lalu password diganti di sana
+                try { await Task.Run(() => db.masuk(user.Username, lama)); }
+                catch (DatabaseException ex) when (ex.Kode == "invalid_credentials") { Gagal("Password lama salah.", tbLama); return; }
+                await Task.Run(() => db.gantiPassword(baru));
                 MessageBox.Show(this, "Password berhasil diganti.", "Ganti password", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 DialogResult = DialogResult.OK;
             }
-            catch (Exception)
+            catch (DatabaseException ex)
             {
-                Gagal("Database tidak bisa diakses. Coba lagi nanti.", tbBaru);
+                Gagal(ex.Kode == "same_password" ? "Password baru sama dengan password lama." : ex.Message, tbBaru);
             }
             finally
             {

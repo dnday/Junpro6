@@ -1,5 +1,4 @@
-using System.Data;
-using Npgsql;
+﻿using System.Data;
 
 namespace Swasana.Data;
 
@@ -28,16 +27,12 @@ public abstract class BaseRepository<T>
     public List<T> GetAll()
     {
         // TableName & IdColumn berasal dari kode (konstanta class turunan), bukan input user.
-        var ds = Context.executeQuery($"SELECT * FROM {TableName} ORDER BY {IdColumn}");
-        return MapRows(ds);
+        return MapRows(Context.get($"{TableName}?order={IdColumn}"));
     }
 
     public T? GetById(int id)
     {
-        var ds = Context.executeQuery(
-            $"SELECT * FROM {TableName} WHERE {IdColumn} = @id",
-            new NpgsqlParameter("id", id));
-        return MapRows(ds).FirstOrDefault();
+        return MapRows(Context.get($"{TableName}?{IdColumn}=eq.{id}")).FirstOrDefault();
     }
 
     protected List<T> MapRows(DataSet ds)

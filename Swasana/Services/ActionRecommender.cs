@@ -1,5 +1,4 @@
-using System.Data;
-using Npgsql;
+﻿using System.Data;
 using Swasana.Data;
 using Swasana.Models;
 
@@ -29,9 +28,7 @@ public class ActionRecommender
     {
         if (!recommendationRules.TryGetValue(level, out var saran))
         {
-            var ds = context.executeQuery(
-                "SELECT category, action_text FROM recommendations WHERE risk_id = @risk ORDER BY rec_id",
-                new NpgsqlParameter("risk", (short)level));
+            var ds = context.get($"recommendations?select=category,action_text&risk_id=eq.{(int)level}&order=rec_id");
             saran = ds.Tables[0].Rows.Cast<DataRow>()
                 .Select(r => (Convert.ToString(r["category"]) ?? "", Convert.ToString(r["action_text"]) ?? ""))
                 .ToList();
