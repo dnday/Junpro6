@@ -13,7 +13,7 @@ SWASANA (Sistem Waspada Suasana & Adaptasi Iklim) adalah aplikasi desktop untuk 
 ## 2. Instalasi
 
 1. Ekstrak `SWASANA.zip` ke folder mana saja, misalnya `D:\SWASANA`.
-2. Jalankan `Swasana.exe`. Saat pertama dibuka, isi koneksi database (lihat bagian 3), lalu masuk dengan username.
+2. Jalankan `Swasana.exe`. Saat pertama dibuka, isi koneksi database (lihat bagian 3), lalu masuk dengan username dan password.
 
 > Jika muncul peringatan Windows SmartScreen, klik **More info → Run anyway** (aplikasi belum ditandatangani digital).
 
@@ -66,7 +66,7 @@ Skema SQL lengkap ada di `swasana_schema.sql` jika ingin dijalankan manual lewat
 
 ## 4. Cara pakai
 
-1. **Masuk**: ketik username lalu **Masuk**. Kalau username belum terdaftar, muncul konfirmasi untuk membuat akun baru (pilih **Tidak** kalau hanya salah ketik). Setiap username punya riwayat sendiri.
+1. **Masuk**: ketik username dan password lalu **Masuk**. Kalau username belum terdaftar, muncul konfirmasi untuk membuat akun baru (pilih **Tidak** kalau hanya salah ketik); password yang diketik menjadi password akun itu (minimal 6 karakter). Akun lama yang belum punya password akan memakai password yang diketik saat masuk berikutnya. Setiap akun punya riwayat sendiri. Password bisa diganti lewat **Ganti password** di menu utama.
 2. **Menu**: pilih **Cek cuaca**, **Riwayat**, **Tentang SWASANA**, atau **Keluar**.
 3. **Cek cuaca**:
    - Lokasi yang terakhir Anda cek langsung ditampilkan cuacanya saat halaman dibuka (tidak ditambahkan lagi ke riwayat sampai Anda menekan **Cek cuaca**).

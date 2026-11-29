@@ -1,5 +1,6 @@
 ﻿using Swasana.Data;
 using Swasana.Models;
+using Swasana.Services;
 
 namespace Swasana
 {
@@ -29,6 +30,13 @@ namespace Swasana
                 tbUsername.Focus();
                 return;
             }
+            var password = tbPassword.Text;
+            if (password.Length == 0)
+            {
+                lblPesan.Text = "Isi password dulu untuk masuk.";
+                tbPassword.Focus();
+                return;
+            }
 
             lblPesan.Text = "";
             Cursor = Cursors.WaitCursor;
@@ -36,7 +44,6 @@ namespace Swasana
             var putar = Animasi.Spinner(btnLogin, "Memeriksa");
             try
             {
-                // ponytail: login cukup username (tabel users belum punya kolom password)
                 var users = new UserRepository(Db);
                 var ditemukan = await Task.Run(() => users.FindByUsername(username));
                 if (ditemukan == null)
@@ -51,7 +58,22 @@ namespace Swasana
                         tbUsername.SelectAll();
                         return;
                     }
-                    ditemukan = await Task.Run(() => users.Insert(new User { Username = username }));
+                    if (!PasswordCukup(password)) return;
+                    ditemukan = await Task.Run(() => users.Insert(new User { Username = username, PasswordHash = Sandi.Hash(password) }));
+                }
+                else if (ditemukan.PasswordHash == null)
+                {
+                    // Akun lama dari sebelum ada password: password yang diketik sekarang menjadi passwordnya
+                    if (!PasswordCukup(password)) return;
+                    var akun = ditemukan;
+                    await Task.Run(() => users.SetPassword(akun.UserId, Sandi.Hash(password)));
+                }
+                else if (!await Task.Run(() => Sandi.Cocok(password, ditemukan.PasswordHash)))
+                {
+                    lblPesan.Text = "Username atau password salah.";
+                    tbPassword.Focus();
+                    tbPassword.SelectAll();
+                    return;
                 }
                 User = ditemukan;
                 DialogResult = DialogResult.OK;
@@ -66,6 +88,14 @@ namespace Swasana
                 Cursor = Cursors.Default;
                 btnLogin.Enabled = true;
             }
+        }
+
+        private bool PasswordCukup(string password)
+        {
+            if (password.Length >= Sandi.PanjangMinimal) return true;
+            lblPesan.Text = $"Password minimal {Sandi.PanjangMinimal} karakter.";
+            tbPassword.Focus();
+            return false;
         }
 
         private void lnkPengaturan_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)

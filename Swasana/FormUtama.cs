@@ -20,7 +20,7 @@ namespace Swasana
             btnCekCuaca.Image = new Bitmap(Ikon.Muat("partly-cloudy-day"), 40, 40);
             btnRiwayat.Image = new Bitmap(Ikon.Muat("raindrop-measure"), 40, 40);
             Animasi.FadeIn(this);
-            foreach (var b in new[] { btnCekCuaca, btnRiwayat, btnTentang, btnKeluar })
+            foreach (var b in new[] { btnCekCuaca, btnRiwayat, btnTentang, btnGantiPassword, btnKeluar })
                 Animasi.Hover(b, Tema.HoverSekunder);
             FormClosed += (s, e) => { btnCekCuaca.Image?.Dispose(); btnRiwayat.Image?.Dispose(); };
         }
@@ -39,6 +39,11 @@ namespace Swasana
         private void btnRiwayat_Click(object sender, EventArgs e)
         {
             BukaForm(new FormRiwayat(db, user));
+        }
+
+        private void btnGantiPassword_Click(object sender, EventArgs e)
+        {
+            BukaForm(new FormGantiPassword(db, user));
         }
 
         private void btnTentang_Click(object sender, EventArgs e)

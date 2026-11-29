@@ -8,6 +8,8 @@ CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(50) NOT NULL UNIQUE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+-- Hash PBKDF2 (bukan password asli). NULL = akun lama, password dibuat saat masuk berikutnya
+ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash VARCHAR(200);
 
 CREATE TABLE IF NOT EXISTS locations (
     location_id SERIAL PRIMARY KEY,
