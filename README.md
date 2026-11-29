@@ -2,7 +2,8 @@
 
 **Sistem Waspada Suasana & Adaptasi Iklim**: aplikasi desktop Windows untuk mengecek cuaca terkini, menilai tingkat risikonya (**Aman / Waspada / Bahaya**), dan memberi saran tindakan yang bisa langsung dilakukan.
 
-Junior Project, Departemen Teknik Elektro dan Teknologi Informasi, Fakultas Teknik, Universitas Gadjah Mada.
+**Kelompok 6** · Project Senior Project TI (Junior Project)  
+Departemen Teknik Elektro dan Teknologi Informasi, Fakultas Teknik, Universitas Gadjah Mada.
 
 **[Unduh versi terbaru](https://github.com/dnday/Junpro6/releases/latest)**: ekstrak `SWASANA.zip`, jalankan `Swasana.exe`, isi koneksi database (PostgreSQL sendiri atau URI Supabase), lalu masuk dengan username. Tidak perlu menginstal .NET.
 
@@ -16,6 +17,7 @@ Junior Project, Departemen Teknik Elektro dan Teknologi Informasi, Fakultas Tekn
 - [Tampilan](#tampilan)
 - [Cara pakai](#cara-pakai)
 - [Aturan risiko](#aturan-risiko)
+- [Aplikasi sejenis](#aplikasi-sejenis)
 - [Rancangan sistem](#rancangan-sistem)
 - [Basis data](#basis-data)
 - [Class diagram](#class-diagram)
@@ -112,6 +114,13 @@ Aturan suhu udara saja (di atas 33/35 °C) dihapus karena ambang itu tidak ada d
 9. Badan Meteorologi, Klimatologi, dan Geofisika. (2022). *Peraturan BMKG Nomor 9 Tahun 2022 tentang Peringatan Dini Cuaca Ekstrem*. Data: https://www.bmkg.go.id/alerts/nowcast/id
 10. OASIS. (2010). *Common Alerting Protocol Version 1.2*. OASIS Standard. http://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html
 
+## Aplikasi sejenis
+
+| Aplikasi | Yang ditawarkan | Kekurangan | Keunggulan SWASANA |
+|---|---|---|---|
+| Info BMKG dan aplikasi cuaca umum | Prakiraan cuaca nasional dan regional dalam bentuk angka | Informatif pasif: tidak menilai tingkat bahaya dan tidak memberi saran perlindungan diri | Data mentah langsung diterjemahkan menjadi status Aman / Waspada / Bahaya beserta alasan dan saran tindakan |
+| Aplikasi cuaca desktop C#/WPF open-source di GitHub | Tampilan data cuaca desktop standar | Fokus pada penayangan data, tanpa penilaian risiko | Mesin penilaian risiko berbasis aturan BMKG, WHO, NOAA, dan US EPA, ditambah riwayat pengecekan di PostgreSQL |
+
 ## Rancangan sistem
 
 ### Arsitektur
@@ -191,6 +200,8 @@ Sumber semua diagram (format Mermaid) ada di folder [`docs/diagram`](https://git
 Menjalankan dari kode sumber: `dotnet run --project Swasana`; menjalankan test: `dotnet test Swasana.Tests`.
 
 ## Tim
+
+Kelompok 6. Ketua kelompok: Marcelinus Dinoglide Yoga Prakoso.
 
 | Nama | NIM | Peran |
 |---|---|---|
