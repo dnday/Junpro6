@@ -107,7 +107,11 @@ namespace Swasana
                 var teks = aman ? ForeColor : Tema.Tinta;
                 int x = r.X + (int)(8 * k);
                 if (aman)
-                    TextRenderer.DrawText(g, "✓", hurufChip, new Point(x - 1, r.Y + (tinggi - hurufChip.Height) / 2), teks);
+                {
+                    // Aturan aman: bulatan kosong (cincin), aturan terpicu: titik penuh berwarna
+                    using var cincin = new Pen(teks, 1.6f * k);
+                    g.DrawEllipse(cincin, x, r.Y + tinggi / 2f - 4 * k, 8 * k, 8 * k);
+                }
                 else
                 {
                     var warnaTitik = level == RiskLevel.Bahaya ? Tema.WarnaStatus(RiskLevel.Bahaya) : Tema.WaspadaGelap;

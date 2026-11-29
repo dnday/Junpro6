@@ -1,9 +1,16 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Text.Json;
 
 namespace Swasana.Services;
 
-public record Gempa(DateTimeOffset Waktu, double Magnitudo, string Kedalaman, string Wilayah, string Potensi, string Dirasakan);
+public record Gempa(DateTimeOffset Waktu, double Magnitudo, string Kedalaman, string Wilayah, string Potensi, string Dirasakan, string Shakemap = "")
+{
+    // Peta guncangan (shakemap) BMKG, hanya ada pada gempa terbaru
+    public string? UrlShakemap => Shakemap.Length > 0 ? "https://data.bmkg.go.id/DataMKG/TEWS/" + Shakemap : null;
+
+    public bool BerpotensiTsunami =>
+        Potensi.Contains("berpotensi tsunami", StringComparison.OrdinalIgnoreCase) && !Potensi.StartsWith("Tidak", StringComparison.OrdinalIgnoreCase);
+}
 
 // Data gempa terbuka BMKG (data.bmkg.go.id), tanpa API key. Wajib mencantumkan BMKG sebagai sumber.
 public static class GempaBmkg
@@ -27,7 +34,7 @@ public static class GempaBmkg
         return daftar.Select(e => new Gempa(
             DateTimeOffset.Parse(Teks(e, "DateTime"), CultureInfo.InvariantCulture),
             double.Parse(Teks(e, "Magnitude"), CultureInfo.InvariantCulture),
-            Teks(e, "Kedalaman"), Teks(e, "Wilayah"), Teks(e, "Potensi"), Teks(e, "Dirasakan"))).ToList();
+            Teks(e, "Kedalaman"), Teks(e, "Wilayah"), Teks(e, "Potensi"), Teks(e, "Dirasakan"), Teks(e, "Shakemap"))).ToList();
     }
 
     private static string Teks(JsonElement e, string nama) =>
