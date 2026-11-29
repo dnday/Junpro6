@@ -35,7 +35,17 @@ Aplikasi → Supabase Auth (login) + REST API → PostgreSQL (Row Level Security
 3. Di **Authentication → Sign In / Providers → Email**, matikan **Confirm email** (aplikasi memakai username, bukan email sungguhan).
 4. Salin **Project URL** dan **anon key** (Project Settings → API Keys) ke konstanta `SupabaseUrl` dan `SupabaseAnonKey` di `Swasana/Program.cs`, lalu build ulang.
 
-Lupa password: hapus pengguna di **Authentication → Users**, lalu pengguna membuat akun baru.
+### Lupa password (dilakukan admin)
+
+Akun SWASANA tidak memakai email sungguhan (username disimpan sebagai `username@swasana.app`), jadi reset lewat email tidak tersedia. Tautan **Lupa password?** di halaman Masuk meminta pengguna menghubungi admin. Admin lalu memberi password sementara lewat **SQL Editor** Supabase:
+
+```sql
+UPDATE auth.users
+SET encrypted_password = extensions.crypt('PasswordSementara123', extensions.gen_salt('bf'))
+WHERE email = 'namauser@swasana.app';
+```
+
+Ganti `namauser` dengan username pengguna (huruf kecil) dan `PasswordSementara123` dengan password sementara (minimal 6 karakter). Riwayat dan lokasi favorit pengguna tetap utuh. Setelah masuk dengan password sementara, pengguna segera menggantinya lewat **Ganti password** di menu utama.
 
 Skema SQL lengkap ada di `swasana_schema.sql` jika ingin dijalankan manual lewat pgAdmin.
 
