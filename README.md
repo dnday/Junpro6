@@ -5,7 +5,7 @@
 **Kelompok 6** · Project Senior Project TI (Junior Project)  
 Departemen Teknik Elektro dan Teknologi Informasi, Fakultas Teknik, Universitas Gadjah Mada.
 
-**[Unduh versi terbaru](https://github.com/dnday/Junpro6/releases/latest)**: ekstrak `SWASANA.zip`, jalankan `Swasana.exe`, isi koneksi database (PostgreSQL sendiri atau URI Supabase), lalu masuk dengan username dan password. Tidak perlu menginstal .NET.
+**[Unduh versi terbaru](https://github.com/dnday/Junpro6/releases/latest)**: ekstrak `SWASANA.zip`, jalankan `Swasana.exe`, lalu masuk dengan username dan password (atau buat akun baru). Data tersimpan di database online lewat Supabase API. Tidak perlu menginstal .NET.
 
 ![Cek cuaca](docs/pengujian/T11-hasil-sleman.png)
 
@@ -43,7 +43,7 @@ Aplikasi cuaca pada umumnya hanya menampilkan angka mentah (suhu, kelembapan, cu
 | Status risiko | Aman / Waspada / Bahaya dari 6 aturan berbasis BMKG, WHO, NOAA, dan US EPA, termasuk peringatan dini resmi BMKG, ditampilkan beserta nilai yang dinilai |
 | Gempa terkini | Gempa terbaru dan 15 gempa M5+ terakhir dari data terbuka BMKG |
 | Notifikasi Windows | Selama aplikasi terbuka, lokasi favorit dan gempa BMKG diperiksa tiap 15 menit; muncul notifikasi kalau status favorit menjadi Waspada/Bahaya atau ada gempa M5+ baru |
-| Akun | Login dengan password (hash PBKDF2) dan menu ganti password |
+| Akun | Login dengan password lewat Supabase Auth dan menu ganti password; data tiap akun dilindungi Row Level Security |
 | Saran tindakan | Kartu saran per kategori (aktivitas, kesehatan, perlindungan diri) |
 | Riwayat | Semua pengecekan tersimpan, bisa dicari per lokasi dan disaring per status, dengan grafik tren suhu harian dan ekspor ke CSV |
 | Database | PostgreSQL lokal atau database online (Supabase, cukup tempel URI); database dan tabel dibuat otomatis |
@@ -82,10 +82,9 @@ Aplikasi cuaca pada umumnya hanya menampilkan angka mentah (suhu, kelembapan, cu
 
 1. Unduh `SWASANA.zip` dari halaman [rilis](https://github.com/dnday/Junpro6/releases/latest) dan ekstrak ke folder mana saja.
 2. Jalankan `Swasana.exe`. Jika muncul peringatan SmartScreen, pilih **More info → Run anyway**.
-3. Pada pemakaian pertama, isi form **Koneksi database**: PostgreSQL di komputer sendiri, atau tempel URI database online (Supabase).
-4. Ketik username dan password lalu **Masuk**. Username baru dikonfirmasi dulu sebelum didaftarkan; password minimal 6 karakter dan disimpan sebagai hash PBKDF2.
-5. Pilih **Cek cuaca**, ketik nama kota lalu pilih dari daftar saran, atau tekan **Lokasi saya**.
-6. Tekan **☆** untuk menyimpan lokasi favorit, dan buka **Riwayat** untuk melihat tren.
+3. Ketik username dan password lalu **Masuk**. Username baru dikonfirmasi dulu sebelum didaftarkan; password minimal 6 karakter dan dikelola Supabase Auth.
+4. Pilih **Cek cuaca**, ketik nama kota lalu pilih dari daftar saran, atau tekan **Lokasi saya**.
+5. Tekan **☆** untuk menyimpan lokasi favorit, dan buka **Riwayat** untuk melihat tren.
 
 Kebutuhan: Windows 10 (versi 2004+) / 11 64-bit dan koneksi internet. Panduan lengkap, termasuk menyiapkan database, ada di [PANDUAN.md](https://github.com/dnday/Junpro6/blob/main/PANDUAN.md).
 
