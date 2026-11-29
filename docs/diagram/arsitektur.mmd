@@ -1,10 +1,12 @@
 flowchart LR
     subgraph UI["Tampilan (Windows Forms)"]
-        FK[FormKoneksi]
         FL[FormLogin]
         FU[FormUtama]
         FC[FormCekCuaca]
         FR[FormRiwayat]
+        FG[FormGempa]
+        FP[FormGantiPassword]
+        PB[Pemberitahuan]
     end
     subgraph SV["Layanan"]
         WS[WeatherService]
@@ -13,25 +15,28 @@ flowchart LR
         WH[WeatherHistoryManager]
         LP[LokasiPerangkat]
         EX[EksporRiwayat]
+        GB[GempaBmkg]
     end
     subgraph DA["Akses data"]
         RP["UserRepository / LocationRepository"]
-        DC[DatabaseContext]
-        DS[DatabaseSetup]
+        DC["DatabaseContext (REST + Auth)"]
     end
-    DB[("PostgreSQL / Supabase")]
+    SB[("Supabase: Auth + REST API, PostgreSQL + RLS")]
     OM(["Open-Meteo: Geocoding, Forecast, Air Quality"])
     BD(["BigDataCloud: nama tempat"])
-    BM(["BMKG: peringatan dini cuaca (CAP)"])
+    BM(["BMKG: peringatan dini (CAP) dan gempa"])
     GPS(["Layanan lokasi Windows"])
 
-    FK --> DS
+    FL & FP --> DC
     FL --> RP
-    FU --> FC & FR
+    FU --> FC & FR & FG & FP & PB
     FC --> WS & RE & AR & WH & LP & RP
     FR --> WH & EX
+    FG --> GB
+    PB --> WS & RE & GB & RP
     WS --> OM & BD & BM
+    GB --> BM
     LP --> GPS
     WH --> RP
     AR & WH & RP --> DC
-    DS & DC --> DB
+    DC -->|HTTPS| SB

@@ -8,8 +8,6 @@ CREATE TABLE IF NOT EXISTS users (
     username VARCHAR(50) NOT NULL UNIQUE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
--- Hash PBKDF2 (bukan password asli). NULL = akun lama, password dibuat saat masuk berikutnya
-ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash VARCHAR(200);
 
 CREATE TABLE IF NOT EXISTS locations (
     location_id SERIAL PRIMARY KEY,
@@ -35,7 +33,9 @@ CREATE TABLE IF NOT EXISTS recommendations (
     rec_id SERIAL PRIMARY KEY,
     risk_id SMALLINT NOT NULL REFERENCES risk_levels(risk_id),
     action_text TEXT NOT NULL,
-    category VARCHAR(30) NOT NULL
+    category VARCHAR(30) NOT NULL,
+    rule_name VARCHAR(40),          -- aturan risiko pemicu (NULL = saran umum status Aman)
+    source VARCHAR(20)              -- sumber resmi saran (WHO, NWS, EPA, BNPB, BMKG)
 );
 
 CREATE TABLE IF NOT EXISTS weather_data (
@@ -69,17 +69,7 @@ INSERT INTO risk_levels (risk_id, level_name, color_code) VALUES
 ON CONFLICT DO NOTHING;
 SELECT setval(pg_get_serial_sequence('risk_levels', 'risk_id'), 3);
 
--- Seed recommendations, hanya kalau tabel masih kosong
-INSERT INTO recommendations (risk_id, action_text, category)
-SELECT * FROM (VALUES
-    (1::SMALLINT, 'Cuaca aman untuk beraktivitas di luar ruangan.', 'aktivitas'),
-    (2::SMALLINT, 'Bawa air minum dan payung saat keluar rumah.', 'kesehatan'),
-    (2::SMALLINT, 'Kurangi aktivitas fisik berat di luar ruangan.', 'aktivitas'),
-    (3::SMALLINT, 'Batasi aktivitas luar ruang pukul 11.00-14.00.', 'aktivitas'),
-    (3::SMALLINT, 'Tingkatkan konsumsi air minum untuk mencegah dehidrasi.', 'kesehatan'),
-    (3::SMALLINT, 'Gunakan pelindung diri (topi, tabir surya, jas hujan) dan hindari area rawan pohon tumbang.', 'perlindungan diri')
-) AS seed(risk_id, action_text, category)
-WHERE NOT EXISTS (SELECT 1 FROM recommendations);
+-- Saran tindakan per aturan dari sumber resmi: lihat database/saran_resmi.sql (jalankan setelah file ini).
 
 -- Row Level Security: di Supabase, tabel schema public bisa dibaca lewat API publik (anon key)
 -- kalau RLS mati. Dengan RLS aktif tanpa policy, API publik tertutup, sedangkan aplikasi ini tetap

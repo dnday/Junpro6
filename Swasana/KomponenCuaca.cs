@@ -1,4 +1,4 @@
-namespace Swasana
+﻿namespace Swasana
 {
     public class KomponenCuaca
     {
@@ -31,7 +31,7 @@ namespace Swasana
             return item;
         }
 
-        public Panel Kartu(string kategori, string teks, Color warna)
+        public Panel Kartu(string kategori, string teks, Color warna, string sumber = "")
         {
             var lebarIsi = Px(226);
             var isi = new Label
@@ -57,7 +57,7 @@ namespace Swasana
             });
             k.Controls.Add(new Label
             {
-                Text = char.ToUpper(kategori[0]) + kategori[1..], Font = Tema.HurufKategori,
+                Text = char.ToUpper(kategori[0]) + kategori[1..] + (sumber.Length > 0 ? "  ·  " + sumber : ""), Font = Tema.HurufKategori,
                 ForeColor = Tema.Redup, AutoSize = true, Location = new Point(Px(57), Px(6))
             });
             k.Controls.Add(isi);

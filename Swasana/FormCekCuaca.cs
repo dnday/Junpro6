@@ -466,7 +466,7 @@ namespace Swasana
                 lblRincian.Isi(riskEvaluator.rincian(data).Select(r => (r.Nama, FormatCuaca.NilaiAturan(r.Nama, data), r.Level)).ToList());
             });
 
-            TampilkanRekomendasi(data.RiskLevel);
+            TampilkanRekomendasi(data.RiskLevel, riskEvaluator.rincian(data));
             PerbaruiPita();
             _ = EfekStatusAsync(data);
             lblSumber.Text = $"Data cuaca Open-Meteo pukul {data.Timestamp:HH:mm} waktu setempat."
@@ -555,17 +555,16 @@ namespace Swasana
             Animasi.Bergiliran(flowJam.Controls.Cast<Control>().ToList());
         }
 
-        private void TampilkanRekomendasi(RiskLevel level)
+        private void TampilkanRekomendasi(RiskLevel level, List<(string Nama, RiskLevel Level)> rincian)
         {
             timerKartu.Stop();
             flowRekomendasi.SuspendLayout();
             Kosongkan(flowRekomendasi);
             kartu.Clear();
 
-            var warna = Tema.WarnaStatus(level);
-            foreach (var (kategori, teks) in recommender.getRecommendationDetail(level))
+            foreach (var s in recommender.getRecommendationDetail(level, rincian))
             {
-                var k = komponen.Kartu(kategori, teks, warna);
+                var k = komponen.Kartu(s.Kategori, s.Teks, Tema.WarnaStatus(s.Level), s.Sumber);
                 kartu.Add(k);
                 flowRekomendasi.Controls.Add(k);
             }
