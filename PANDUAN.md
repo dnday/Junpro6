@@ -66,7 +66,7 @@ Skema SQL lengkap ada di `swasana_schema.sql` jika ingin dijalankan manual lewat
 
 ## 4. Cara pakai
 
-1. **Masuk**: ketik username dan password lalu **Masuk**. Kalau username belum terdaftar, muncul konfirmasi untuk membuat akun baru (pilih **Tidak** kalau hanya salah ketik); password yang diketik menjadi password akun itu (minimal 6 karakter). Akun lama yang belum punya password akan memakai password yang diketik saat masuk berikutnya. Setiap akun punya riwayat sendiri.
+1. **Masuk**: ketik username dan password lalu **Masuk**. Kalau username belum terdaftar, muncul konfirmasi untuk membuat akun baru (pilih **Tidak** kalau hanya salah ketik); password yang diketik menjadi password akun itu (minimal 6 karakter). Akun lama yang belum punya password akan memakai password yang diketik saat masuk berikutnya. Setiap akun punya riwayat sendiri. Password bisa diganti lewat **Ganti password** di menu utama.
 2. **Menu**: pilih **Cek cuaca**, **Riwayat**, **Tentang SWASANA**, atau **Keluar**.
 3. **Cek cuaca**:
    - Lokasi yang terakhir Anda cek langsung ditampilkan cuacanya saat halaman dibuka (tidak ditambahkan lagi ke riwayat sampai Anda menekan **Cek cuaca**).

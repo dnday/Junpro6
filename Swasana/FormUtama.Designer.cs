@@ -1,4 +1,4 @@
-namespace Swasana
+﻿namespace Swasana
 {
     partial class FormUtama
     {
@@ -24,6 +24,7 @@ namespace Swasana
             btnCekCuaca = new Button();
             btnRiwayat = new Button();
             btnTentang = new Button();
+            btnGantiPassword = new Button();
             btnKeluar = new Button();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
@@ -122,11 +123,27 @@ namespace Swasana
             btnTentang.ForeColor = Color.FromArgb(15, 76, 92);
             btnTentang.Location = new Point(24, 292);
             btnTentang.Name = "btnTentang";
-            btnTentang.Size = new Size(180, 34);
+            btnTentang.Size = new Size(116, 34);
             btnTentang.TabIndex = 3;
-            btnTentang.Text = "Tentang SWASANA";
+            btnTentang.Text = "Tentang";
             btnTentang.UseVisualStyleBackColor = false;
             btnTentang.Click += btnTentang_Click;
+            //
+            // btnGantiPassword
+            //
+            btnGantiPassword.BackColor = Color.White;
+            btnGantiPassword.Cursor = Cursors.Hand;
+            btnGantiPassword.FlatAppearance.BorderColor = Color.FromArgb(200, 212, 219);
+            btnGantiPassword.FlatStyle = FlatStyle.Flat;
+            btnGantiPassword.Font = new Font("Segoe UI", 9.75F);
+            btnGantiPassword.ForeColor = Color.FromArgb(15, 76, 92);
+            btnGantiPassword.Location = new Point(152, 292);
+            btnGantiPassword.Name = "btnGantiPassword";
+            btnGantiPassword.Size = new Size(116, 34);
+            btnGantiPassword.TabIndex = 4;
+            btnGantiPassword.Text = "Ganti password";
+            btnGantiPassword.UseVisualStyleBackColor = false;
+            btnGantiPassword.Click += btnGantiPassword_Click;
             //
             // btnKeluar
             //
@@ -136,10 +153,10 @@ namespace Swasana
             btnKeluar.FlatStyle = FlatStyle.Flat;
             btnKeluar.Font = new Font("Segoe UI", 9.75F);
             btnKeluar.ForeColor = Color.FromArgb(15, 76, 92);
-            btnKeluar.Location = new Point(216, 292);
+            btnKeluar.Location = new Point(280, 292);
             btnKeluar.Name = "btnKeluar";
-            btnKeluar.Size = new Size(180, 34);
-            btnKeluar.TabIndex = 4;
+            btnKeluar.Size = new Size(116, 34);
+            btnKeluar.TabIndex = 5;
             btnKeluar.Text = "Keluar";
             btnKeluar.UseVisualStyleBackColor = false;
             btnKeluar.Click += btnKeluar_Click;
@@ -152,6 +169,7 @@ namespace Swasana
             ClientSize = new Size(420, 350);
             Controls.Add(btnKeluar);
             Controls.Add(btnTentang);
+            Controls.Add(btnGantiPassword);
             Controls.Add(btnRiwayat);
             Controls.Add(btnCekCuaca);
             Controls.Add(pnlHeader);
@@ -175,6 +193,7 @@ namespace Swasana
         private Button btnCekCuaca;
         private Button btnRiwayat;
         private Button btnTentang;
+        private Button btnGantiPassword;
         private Button btnKeluar;
     }
 }
