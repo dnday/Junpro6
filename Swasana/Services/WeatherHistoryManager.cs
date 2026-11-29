@@ -1,5 +1,5 @@
 using System.Data;
-using Npgsql;
+using System.Globalization;
 using Swasana.Data;
 using Swasana.Models;
 
@@ -26,72 +26,51 @@ public class WeatherHistoryManager
             saved = locations.Insert(location);
         }
 
-        var weatherId = context.executeScalar(
-            @"INSERT INTO weather_data (location_id, risk_id, temperature, humidity, wind_speed, rainfall, recorded_at)
-              VALUES (@loc, @risk, @temp, @hum, @wind, @rain, @time)
-              RETURNING weather_id",
-            new NpgsqlParameter("loc", saved.LocationId),
-            new NpgsqlParameter("risk", (short)data.RiskLevel),
-            new NpgsqlParameter("temp", (decimal)data.Temperature),
-            new NpgsqlParameter("hum", (decimal)data.Humidity),
-            new NpgsqlParameter("wind", (decimal)data.WindSpeed),
-            new NpgsqlParameter("rain", (decimal)data.Rainfall),
-            new NpgsqlParameter("time", data.Timestamp == default ? DateTime.Now : data.Timestamp));
+        var cuaca = context.post("weather_data", new
+        {
+            location_id = saved.LocationId,
+            risk_id = (int)data.RiskLevel,
+            temperature = Math.Round((decimal)data.Temperature, 2),
+            humidity = Math.Round((decimal)data.Humidity, 2),
+            wind_speed = Math.Round((decimal)data.WindSpeed, 2),
+            rainfall = Math.Round((decimal)data.Rainfall, 2),
+            recorded_at = (data.Timestamp == default ? DateTime.Now : data.Timestamp).ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture)
+        });
 
-        data.WeatherId = Convert.ToInt64(weatherId);
+        data.WeatherId = Convert.ToInt64(cuaca.Tables[0].Rows[0]["weather_id"]);
         data.LocationId = saved.LocationId;
 
-        context.executeNonQuery(
-            "INSERT INTO search_history (user_id, weather_id, note) VALUES (@user, @weather, @note)",
-            new NpgsqlParameter("user", user.UserId),
-            new NpgsqlParameter("weather", data.WeatherId),
-            new NpgsqlParameter("note", (object?)note ?? DBNull.Value));
+        context.post("search_history", new { user_id = user.UserId, weather_id = data.WeatherId, note });
     }
 
-    // Suhu maksimum & minimum per hari dari tabel weather_data (14 hari terakhir yang ada datanya),
-    // bisa disaring dengan potongan nama lokasi
+    // Suhu maksimum & minimum per hari (14 hari terakhir yang ada datanya), bisa disaring dengan potongan nama lokasi.
+    // RLS hanya mengembalikan weather_data milik pengguna yang masuk; pengelompokan per hari dilakukan di sini.
     public List<(DateTime Tanggal, double Maks, double Min)> getTrenHarian(User user, string kataKunci)
     {
-        var ds = context.executeQuery(
-            @"SELECT tanggal, maks, min FROM (
-                  SELECT w.recorded_at::date AS tanggal, MAX(w.temperature) AS maks, MIN(w.temperature) AS min
-                  FROM weather_data w
-                  JOIN locations l ON l.location_id = w.location_id
-                  WHERE l.user_id = @user AND l.city_name ILIKE @kata AND w.temperature IS NOT NULL
-                  GROUP BY w.recorded_at::date
-                  ORDER BY tanggal DESC
-                  LIMIT 14) t
-              ORDER BY tanggal",
-            new NpgsqlParameter("user", user.UserId),
-            new NpgsqlParameter("kata", "%" + EscapeLike(kataKunci) + "%"));
-
-        return ds.Tables[0].Rows.Cast<DataRow>()
-            .Select(r => (Convert.ToDateTime(r["tanggal"]), Convert.ToDouble(r["maks"]), Convert.ToDouble(r["min"])))
-            .ToList();
+        var ds = context.get($"weather_data?select=recorded_at,temperature,locations!inner(city_name,user_id)&locations.user_id=eq.{user.UserId}&temperature=not.is.null");
+        return HitungTren(ds.Tables[0].Rows.Cast<DataRow>()
+            .Select(r => (Convert.ToString(r["city_name"]) ?? "", Convert.ToDateTime(r["recorded_at"], CultureInfo.InvariantCulture), Convert.ToDouble(r["temperature"]))), kataKunci);
     }
 
-    // Karakter % dan _ dari input pengguna dibaca apa adanya, bukan sebagai wildcard ILIKE
-    private static string EscapeLike(string teks) =>
-        teks.Replace(@"\", @"\\").Replace("%", @"\%").Replace("_", @"\_");
+    public static List<(DateTime Tanggal, double Maks, double Min)> HitungTren(IEnumerable<(string Kota, DateTime Waktu, double Suhu)> data, string kataKunci) =>
+        data.Where(d => d.Kota.Contains(kataKunci, StringComparison.OrdinalIgnoreCase))
+            .GroupBy(d => d.Waktu.Date)
+            .OrderByDescending(g => g.Key).Take(14).OrderBy(g => g.Key)
+            .Select(g => (g.Key, g.Max(d => d.Suhu), g.Min(d => d.Suhu)))
+            .ToList();
 
     public List<SearchHistory> getHistory(User user)
     {
-        var ds = context.executeQuery(
-            @"SELECT h.history_id, h.user_id, h.weather_id, h.searched_at, h.note,
-                     l.city_name, w.temperature, w.rainfall, w.wind_speed, w.risk_id
-              FROM search_history h
-              JOIN weather_data w ON w.weather_id = h.weather_id
-              JOIN locations l    ON l.location_id = w.location_id
-              WHERE h.user_id = @user
-              ORDER BY h.searched_at DESC",
-            new NpgsqlParameter("user", user.UserId));
+        var ds = context.get(
+            "search_history?select=history_id,user_id,weather_id,searched_at,note," +
+            $"weather_data(temperature,rainfall,wind_speed,risk_id,locations(city_name))&user_id=eq.{user.UserId}&order=searched_at.desc");
 
         return ds.Tables[0].Rows.Cast<DataRow>().Select(row => new SearchHistory
         {
             HistoryId = Convert.ToInt64(row["history_id"]),
             UserId = Convert.ToInt32(row["user_id"]),
             WeatherId = Convert.ToInt64(row["weather_id"]),
-            SearchedAt = Convert.ToDateTime(row["searched_at"]),
+            SearchedAt = Convert.ToDateTime(row["searched_at"], CultureInfo.InvariantCulture),
             Note = row["note"] as string,
             CityName = Convert.ToString(row["city_name"]) ?? "",
             Temperature = row["temperature"] is DBNull ? 0 : Convert.ToDouble(row["temperature"]),

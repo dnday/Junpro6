@@ -1,4 +1,4 @@
-namespace Swasana
+﻿namespace Swasana
 {
     partial class FormLogin
     {
@@ -29,7 +29,6 @@ namespace Swasana
             lblPesan = new Label();
             btnLogin = new Button();
             btnClose = new Button();
-            lnkPengaturan = new LinkLabel();
             pnlHeader.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             SuspendLayout();
@@ -171,20 +170,6 @@ namespace Swasana
             btnClose.UseVisualStyleBackColor = false;
             btnClose.Click += btnClose_Click;
             //
-            // lnkPengaturan
-            //
-            lnkPengaturan.ActiveLinkColor = Color.FromArgb(15, 76, 92);
-            lnkPengaturan.AutoSize = true;
-            lnkPengaturan.Font = new Font("Segoe UI", 9.75F);
-            lnkPengaturan.LinkColor = Color.FromArgb(15, 76, 92);
-            lnkPengaturan.Location = new Point(26, 361);
-            lnkPengaturan.Name = "lnkPengaturan";
-            lnkPengaturan.Size = new Size(140, 17);
-            lnkPengaturan.TabIndex = 8;
-            lnkPengaturan.TabStop = true;
-            lnkPengaturan.Text = "Atur koneksi database";
-            lnkPengaturan.LinkClicked += lnkPengaturan_LinkClicked;
-            //
             // FormLogin
             //
             AcceptButton = btnLogin;
@@ -192,7 +177,6 @@ namespace Swasana
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(243, 246, 248);
             ClientSize = new Size(400, 406);
-            Controls.Add(lnkPengaturan);
             Controls.Add(btnClose);
             Controls.Add(btnLogin);
             Controls.Add(lblPesan);
@@ -228,6 +212,5 @@ namespace Swasana
         private Label lblPesan;
         private Button btnLogin;
         private Button btnClose;
-        private LinkLabel lnkPengaturan;
     }
 }

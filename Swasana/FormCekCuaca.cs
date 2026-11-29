@@ -2,7 +2,6 @@
 using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.Text.Json;
-using Npgsql;
 using Swasana.Data;
 using Swasana.Models;
 using Swasana.Services;
@@ -332,7 +331,6 @@ namespace Swasana
         {
             string? galat = null;
             try { favorit = await Task.Run(() => lokasiRepo.GetFavorites(user.UserId)); }
-            catch (PostgresException ex) when (ex.SqlState == PostgresErrorCodes.UndefinedColumn) { favorit = new List<Location>(); }   // database lama tanpa kolom favorit: fitur diam saja
             catch (Exception)
             {
                 favorit = new List<Location>();
@@ -736,7 +734,7 @@ namespace Swasana
             {
                 Pesan("Data dari Open-Meteo tidak bisa dibaca. Coba lagi nanti.");
             }
-            catch (NpgsqlException)
+            catch (DatabaseException)
             {
                 Pesan("Cuaca tampil, tetapi riwayat tidak bisa disimpan ke database. Periksa koneksi database.");
             }

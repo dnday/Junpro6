@@ -7,66 +7,41 @@ SWASANA (Sistem Waspada Suasana & Adaptasi Iklim) adalah aplikasi desktop untuk 
 | Komponen | Keterangan |
 |---|---|
 | Windows 10 (versi 2004+) / 11, 64-bit | .NET **tidak** perlu diinstal, sudah ikut di dalam `Swasana.exe` |
-| Database PostgreSQL | PostgreSQL 14 atau lebih baru di komputer sendiri, **atau** database online (misalnya Supabase) |
 | Koneksi internet | Untuk data cuaca dan pencarian lokasi |
 
 ## 2. Instalasi
 
 1. Ekstrak `SWASANA.zip` ke folder mana saja, misalnya `D:\SWASANA`.
-2. Jalankan `Swasana.exe`. Saat pertama dibuka, isi koneksi database (lihat bagian 3), lalu masuk dengan username dan password.
+2. Jalankan `Swasana.exe`, lalu masuk dengan username dan password (atau buat akun baru). Tidak perlu menyiapkan database.
 
 > Jika muncul peringatan Windows SmartScreen, klik **More info → Run anyway** (aplikasi belum ditandatangani digital).
 
-## 3. Konfigurasi database
+## 3. Database online (Supabase API)
 
-Saat pertama dibuka, aplikasi menampilkan form **Koneksi database**. Isi dengan PostgreSQL milik sendiri (lihat **Memakai database sendiri**) atau tempel URI database online (lihat **Memakai database online (Supabase)**). Pengaturan tersimpan dan bisa diubah lagi lewat **Atur koneksi database**.
+SWASANA memakai database PostgreSQL online di Supabase dan mengaksesnya lewat **Supabase API**, bukan koneksi database langsung:
 
-Beberapa build bisa membawa database online bawaan. Pada build seperti itu aplikasi langsung tersambung, dan tautan **Pakai database online bawaan** muncul di form koneksi.
+```
+Aplikasi → Supabase Auth (login) + REST API → PostgreSQL (Row Level Security)
+```
 
-> Untuk pengembang: koneksi bawaan dibaca dari `Swasana/koneksi-bawaan.txt` (tidak ikut di repo karena berisi password) dan ditanam ke exe saat build. Akun aplikasinya dibuat dengan `database/supabase_akun_aplikasi.sql`. Tanpa file itu, exe meminta pengaturan koneksi seperti biasa.
+- Aplikasi hanya membawa *anon key* Supabase, yang memang dirancang publik. Password database tidak ada di aplikasi.
+- Akun dibuat dan dicek oleh **Supabase Auth**. Password disimpan Supabase sebagai hash bcrypt.
+- **Row Level Security** di database memastikan setiap pengguna hanya bisa membaca dan menambah datanya sendiri. Identitas diambil dari token login, bukan dari data yang dikirim aplikasi. Tanpa login, semua data tertutup.
 
-### Memakai database sendiri
-
-Saat pertama dijalankan muncul jendela **Koneksi database**:
-
-| Isian | Nilai umum |
-|---|---|
-| Host | `localhost` |
-| Port | `5432` |
-| Database | `swasana_db` |
-| Username | `postgres` |
-| Password | password PostgreSQL Anda |
-
-Klik **Sambungkan**. Aplikasi akan:
-- membuat database `swasana_db` jika belum ada,
-- membuat semua tabel, constraint, dan data awal (tingkat risiko + rekomendasi),
-- menyimpan pengaturan di `%APPDATA%\SWASANA\koneksi.txt`.
-
-Pengaturan bisa diubah kapan saja lewat tautan **Atur koneksi database** di jendela masuk.
-
-Alternatif tanpa jendela: isi environment variable `SWASANA_DB`, contoh
-`Host=localhost;Port=5432;Database=swasana_db;Username=postgres;Password=xxx`.
-
-### Memakai database online (Supabase)
-
-Supaya semua pengguna memakai satu database bersama dan tidak perlu menginstal PostgreSQL:
+### Menyiapkan proyek Supabase sendiri (untuk pengembang)
 
 1. Buat project di [supabase.com](https://supabase.com) (paket gratis cukup).
-2. Di dashboard klik **Connect**, pilih **Session pooler**, lalu salin URI-nya
-   (`postgresql://postgres.<id-project>:[YOUR-PASSWORD]@aws-…pooler.supabase.com:5432/postgres`).
-   Jangan pakai *Direct connection*: di paket gratis hanya lewat IPv6.
-3. Tempel URI tersebut ke kolom **Host** di jendela Koneksi database. Host, port, database, dan username terisi otomatis. Connection string bergaya .NET juga bisa ditempel, misalnya `Host=...;Port=5432;Database=postgres;Username=...;Password=...;SSL Mode=Require`; kalau berisi password, password ikut terisi.
-4. Ketik password database Supabase, lalu **Sambungkan**. Tabel dan data awal dibuat otomatis.
+2. Di **SQL Editor**, jalankan `database/swasana_schema.sql`, lalu `database/supabase_api.sql`.
+3. Di **Authentication → Sign In / Providers → Email**, matikan **Confirm email** (aplikasi memakai username, bukan email sungguhan).
+4. Salin **Project URL** dan **anon key** (Project Settings → API Keys) ke konstanta `SupabaseUrl` dan `SupabaseAnonKey` di `Swasana/Program.cs`, lalu build ulang.
 
-Koneksi ke server online selalu memakai SSL. Semua tabel memakai *Row Level Security* sehingga tidak bisa dibaca lewat API publik Supabase, hanya lewat aplikasi ini.
-
-> Catatan keamanan: password database tersimpan di setiap komputer yang memakai aplikasi. Bagikan hanya kepada pengguna yang dipercaya.
+Lupa password: hapus pengguna di **Authentication → Users**, lalu pengguna membuat akun baru.
 
 Skema SQL lengkap ada di `swasana_schema.sql` jika ingin dijalankan manual lewat pgAdmin.
 
 ## 4. Cara pakai
 
-1. **Masuk**: ketik username dan password lalu **Masuk**. Kalau username belum terdaftar, muncul konfirmasi untuk membuat akun baru (pilih **Tidak** kalau hanya salah ketik); password yang diketik menjadi password akun itu (minimal 6 karakter). Akun lama yang belum punya password akan memakai password yang diketik saat masuk berikutnya. Setiap akun punya riwayat sendiri. Password bisa diganti lewat **Ganti password** di menu utama.
+1. **Masuk**: ketik username (3–30 karakter: huruf, angka, titik, garis bawah, strip) dan password lalu **Masuk**. Kalau username belum terdaftar atau password salah, muncul pertanyaan untuk membuat akun baru (pilih **Tidak** kalau hanya salah ketik); password akun baru minimal 6 karakter. Setiap akun hanya bisa melihat riwayatnya sendiri. Password bisa diganti lewat **Ganti password** di menu utama.
 2. **Menu**: pilih **Cek cuaca**, **Riwayat**, **Gempa terkini**, **Tentang**, **Ganti password**, atau **Keluar**.
    - **Gempa terkini** menampilkan gempa terbaru (termasuk potensi tsunami dan daerah yang merasakan) serta 15 gempa M5+ terakhir dari BMKG.
    - Selama menu utama terbuka, SWASANA memeriksa lokasi favorit dan gempa BMKG sesaat setelah masuk lalu tiap 15 menit. Notifikasi Windows muncul kalau status favorit berubah menjadi Waspada/Bahaya atau ada gempa M5+ baru.

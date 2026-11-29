@@ -4,26 +4,16 @@ namespace Swasana;
 
 static class Program
 {
+    // Proyek Supabase SWASANA. Anon key memang dirancang publik: tanpa login, RLS menolak semua akses data.
+    private const string SupabaseUrl = "https://kwwzinpyinrvduqxbrbq.supabase.co";
+    private const string SupabaseAnonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt3d3ppbnB5aW5ydmR1cXhicmJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzNTMyMjQsImV4cCI6MjExMDkyOTIyNH0.grKqISlDtJU8B6UY4ate7pi_qNyXrD0L0_WyVYYKJek";
+
     [STAThread]
     static void Main()
     {
         ApplicationConfiguration.Initialize();
 
-        // Belum ada pengaturan database -> minta dulu (sekali saja, lalu disimpan)
-        var connectionString = DatabaseSetup.LoadConnectionString();
-        if (connectionString == null)
-        {
-            using var setup = new FormKoneksi();
-            if (setup.ShowDialog() != DialogResult.OK) return;
-            connectionString = setup.ConnectionString;
-        }
-
-        // Perbarui skema database lama (misalnya kolom favorit). Kalau gagal, form login yang memberi tahu.
-        // Database bawaan dilewati: akun aplikasinya memang tidak boleh mengubah tabel.
-        if (connectionString != DatabaseSetup.KoneksiBawaan)
-            try { DatabaseSetup.EnsureSchema(connectionString); } catch { }
-
-        var db = new DatabaseContext(connectionString);
+        var db = new DatabaseContext(SupabaseUrl, SupabaseAnonKey);
         using var login = new FormLogin(db);
         if (login.ShowDialog() != DialogResult.OK || login.User == null) return;
 

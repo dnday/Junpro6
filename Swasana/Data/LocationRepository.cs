@@ -1,5 +1,4 @@
-using System.Data;
-using Npgsql;
+﻿using System.Data;
 using Swasana.Models;
 
 namespace Swasana.Data;
@@ -16,47 +15,34 @@ public class LocationRepository : BaseRepository<Location>
     {
         var (lat, lon) = location.getCoordinates();
 
-        var id = Context.executeScalar(
-            @"INSERT INTO locations (user_id, city_name, latitude, longitude)
-              VALUES (@userId, @cityName, @lat, @lon)
-              RETURNING location_id",
-            new NpgsqlParameter("userId", location.UserId),
-            new NpgsqlParameter("cityName", location.Name),
-            new NpgsqlParameter("lat", (decimal)lat),
-            new NpgsqlParameter("lon", (decimal)lon));
+        var ds = Context.post("locations", new
+        {
+            user_id = location.UserId,
+            city_name = location.Name,
+            latitude = Math.Round((decimal)lat, 6),
+            longitude = Math.Round((decimal)lon, 6)
+        });
 
-        location.LocationId = Convert.ToInt32(id);
+        location.LocationId = Convert.ToInt32(ds.Tables[0].Rows[0]["location_id"]);
         return location;
     }
 
     public List<Location> GetByUser(int userId)
     {
-        var ds = Context.executeQuery(
-            "SELECT * FROM locations WHERE user_id = @userId ORDER BY location_id",
-            new NpgsqlParameter("userId", userId));
-        return MapRows(ds);
+        return MapRows(Context.get($"locations?user_id=eq.{userId}&order=location_id"));
     }
 
     public Location? GetTerakhirDicek(int userId)
     {
-        var ds = Context.executeQuery(
-            @"SELECT l.* FROM search_history h
-              JOIN weather_data w ON w.weather_id = h.weather_id
-              JOIN locations l    ON l.location_id = w.location_id
-              WHERE h.user_id = @userId
-              ORDER BY h.searched_at DESC
-              LIMIT 1",
-            new NpgsqlParameter("userId", userId));
-        return MapRows(ds).FirstOrDefault();
+        // search_history -> weather_data -> locations lewat relasi foreign key (embed PostgREST)
+        return MapRows(Context.get(
+            $"search_history?select=weather_data(locations(*))&user_id=eq.{userId}&order=searched_at.desc&limit=1")).FirstOrDefault();
     }
 
     // ===== Lokasi favorit =====
     public List<Location> GetFavorites(int userId)
     {
-        var ds = Context.executeQuery(
-            "SELECT * FROM locations WHERE user_id = @userId AND is_favorite ORDER BY city_name",
-            new NpgsqlParameter("userId", userId));
-        return MapRows(ds);
+        return MapRows(Context.get($"locations?user_id=eq.{userId}&is_favorite=is.true&order=city_name"));
     }
 
     // Tandai / lepas favorit; lokasi dibuat dulu kalau belum pernah disimpan
@@ -68,19 +54,13 @@ public class LocationRepository : BaseRepository<Location>
             location.UserId = userId;
             saved = Insert(location);
         }
-        Context.executeNonQuery(
-            "UPDATE locations SET is_favorite = @fav WHERE location_id = @id",
-            new NpgsqlParameter("fav", favorit),
-            new NpgsqlParameter("id", saved.LocationId));
+        Context.patch($"locations?location_id=eq.{saved.LocationId}", new { is_favorite = favorit });
     }
 
     public Location? FindByUserAndCity(int userId, string cityName)
     {
-        var ds = Context.executeQuery(
-            "SELECT * FROM locations WHERE user_id = @userId AND city_name = @cityName LIMIT 1",
-            new NpgsqlParameter("userId", userId),
-            new NpgsqlParameter("cityName", cityName));
-        return MapRows(ds).FirstOrDefault();
+        return MapRows(Context.get(
+            $"locations?user_id=eq.{userId}&city_name=eq.{DatabaseContext.Nilai(cityName)}&limit=1")).FirstOrDefault();
     }
 
     protected override Location MapRow(DataRow row)

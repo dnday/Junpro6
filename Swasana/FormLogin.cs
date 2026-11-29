@@ -1,12 +1,11 @@
 ﻿using Swasana.Data;
 using Swasana.Models;
-using Swasana.Services;
 
 namespace Swasana
 {
     public partial class FormLogin : Form
     {
-        public DatabaseContext Db { get; private set; }
+        public DatabaseContext Db { get; }
         public User? User { get; private set; }
 
         public FormLogin(DatabaseContext db)
@@ -21,12 +20,18 @@ namespace Swasana
             Animasi.Hover(btnClose, Tema.HoverSekunder);
         }
 
+        public const int PasswordMinimal = 6;
+
+        // Username menjadi bagian email akun Supabase, jadi dibatasi huruf kecil, angka, titik, garis bawah, strip
+        public static bool UsernameValid(string username) =>
+            System.Text.RegularExpressions.Regex.IsMatch(username, "^[a-z0-9._-]{3,30}$");
+
         private async void btnLogin_Click(object sender, EventArgs e)
         {
-            var username = tbUsername.Text.Trim();
-            if (username.Length == 0)
+            var username = tbUsername.Text.Trim().ToLowerInvariant();
+            if (!UsernameValid(username))
             {
-                lblPesan.Text = "Isi username dulu untuk masuk.";
+                lblPesan.Text = "Username 3-30 karakter: huruf, angka, titik, garis bawah, atau strip.";
                 tbUsername.Focus();
                 return;
             }
@@ -44,43 +49,53 @@ namespace Swasana
             var putar = Animasi.Spinner(btnLogin, "Memeriksa");
             try
             {
-                var users = new UserRepository(Db);
-                var ditemukan = await Task.Run(() => users.FindByUsername(username));
-                if (ditemukan == null)
+                try
                 {
+                    await Task.Run(() => Db.masuk(username, password));
+                }
+                catch (DatabaseException ex) when (ex.Kode == "invalid_credentials")
+                {
+                    // Supabase tidak membedakan "akun belum ada" dan "password salah" (mencegah tebak username)
                     putar.Dispose();
                     var jawaban = MessageBox.Show(this,
-                        $"Username \"{username}\" belum terdaftar. Buat akun baru dengan username ini?",
-                        "Akun baru", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                        $"Username \"{username}\" belum terdaftar, atau passwordnya salah.\n\nBuat akun baru dengan username dan password ini?",
+                        "Masuk", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                     if (jawaban != DialogResult.Yes)
                     {
-                        tbUsername.Focus();
-                        tbUsername.SelectAll();
+                        tbPassword.Focus();
+                        tbPassword.SelectAll();
                         return;
                     }
                     if (!PasswordCukup(password)) return;
-                    ditemukan = await Task.Run(() => users.Insert(new User { Username = username, PasswordHash = Sandi.Hash(password) }));
+                    try { await Task.Run(() => Db.daftar(username, password)); }
+                    catch (DatabaseException dx) when (dx.Kode == "user_already_exists")
+                    {
+                        lblPesan.Text = "Username sudah terdaftar dan password salah.";
+                        tbPassword.Focus();
+                        tbPassword.SelectAll();
+                        return;
+                    }
                 }
-                else if (ditemukan.PasswordHash == null)
-                {
-                    // Akun lama dari sebelum ada password: password yang diketik sekarang menjadi passwordnya
-                    if (!PasswordCukup(password)) return;
-                    var akun = ditemukan;
-                    await Task.Run(() => users.SetPassword(akun.UserId, Sandi.Hash(password)));
-                }
-                else if (!await Task.Run(() => Sandi.Cocok(password, ditemukan.PasswordHash)))
-                {
-                    lblPesan.Text = "Username atau password salah.";
-                    tbPassword.Focus();
-                    tbPassword.SelectAll();
-                    return;
-                }
-                User = ditemukan;
+
+                var users = new UserRepository(Db);
+                User = await Task.Run(() => users.GetMilikSaya() ?? users.Insert(new User { Username = username }));
                 DialogResult = DialogResult.OK;
+            }
+            catch (DatabaseException ex) when (ex.Kode == "23505")
+            {
+                lblPesan.Text = "Username ini sudah dipakai akun versi lama. Pilih username lain.";
+            }
+            catch (DatabaseException ex) when (ex.Kode == "weak_password")
+            {
+                lblPesan.Text = $"Password minimal {PasswordMinimal} karakter.";
+            }
+            catch (DatabaseException ex)
+            {
+                lblPesan.Text = ex.Message;
             }
             catch (Exception)
             {
-                lblPesan.Text = "Database tidak bisa diakses. Periksa lewat \"Atur koneksi database\".";
+                lblPesan.Text = "Database online tidak bisa diakses. Coba lagi nanti.";
             }
             finally
             {
@@ -92,20 +107,10 @@ namespace Swasana
 
         private bool PasswordCukup(string password)
         {
-            if (password.Length >= Sandi.PanjangMinimal) return true;
-            lblPesan.Text = $"Password minimal {Sandi.PanjangMinimal} karakter.";
+            if (password.Length >= PasswordMinimal) return true;
+            lblPesan.Text = $"Password minimal {PasswordMinimal} karakter.";
             tbPassword.Focus();
             return false;
-        }
-
-        private void lnkPengaturan_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            using var setup = new FormKoneksi();
-            if (setup.ShowDialog(this) == DialogResult.OK)
-            {
-                Db = new DatabaseContext(setup.ConnectionString);
-                lblPesan.Text = "";
-            }
         }
 
         private void btnClose_Click(object sender, EventArgs e)

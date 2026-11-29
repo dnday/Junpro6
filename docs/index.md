@@ -10,7 +10,7 @@ description: Sistem Waspada Suasana & Adaptasi Iklim
 **Kelompok 6** · Project Senior Project TI (Junior Project)  
 Departemen Teknik Elektro dan Teknologi Informasi, Fakultas Teknik, Universitas Gadjah Mada.
 
-**[Unduh versi terbaru](https://github.com/dnday/Junpro6/releases/latest)**: ekstrak `SWASANA.zip`, jalankan `Swasana.exe`, isi koneksi database (PostgreSQL sendiri atau URI Supabase), lalu masuk dengan username dan password. Tidak perlu menginstal .NET.
+**[Unduh versi terbaru](https://github.com/dnday/Junpro6/releases/latest)**: ekstrak `SWASANA.zip`, jalankan `Swasana.exe`, lalu masuk dengan username dan password (atau buat akun baru). Data tersimpan di database online lewat Supabase API. Tidak perlu menginstal .NET.
 
 ![Cek cuaca](pengujian/T11-hasil-sleman.png)
 
@@ -86,10 +86,9 @@ Aplikasi cuaca pada umumnya hanya menampilkan angka mentah (suhu, kelembapan, cu
 
 1. Unduh `SWASANA.zip` dari halaman [rilis](https://github.com/dnday/Junpro6/releases/latest) dan ekstrak ke folder mana saja.
 2. Jalankan `Swasana.exe`. Jika muncul peringatan SmartScreen, pilih **More info → Run anyway**.
-3. Pada pemakaian pertama, isi form **Koneksi database**: PostgreSQL di komputer sendiri, atau tempel URI database online (Supabase).
-4. Ketik username dan password lalu **Masuk**. Username baru dikonfirmasi dulu sebelum didaftarkan; password minimal 6 karakter dan disimpan sebagai hash PBKDF2.
-5. Pilih **Cek cuaca**, ketik nama kota lalu pilih dari daftar saran, atau tekan **Lokasi saya**.
-6. Tekan **☆** untuk menyimpan lokasi favorit, dan buka **Riwayat** untuk melihat tren.
+3. Ketik username dan password lalu **Masuk**. Username baru dikonfirmasi dulu sebelum didaftarkan; password minimal 6 karakter dan dikelola Supabase Auth.
+4. Pilih **Cek cuaca**, ketik nama kota lalu pilih dari daftar saran, atau tekan **Lokasi saya**.
+5. Tekan **☆** untuk menyimpan lokasi favorit, dan buka **Riwayat** untuk melihat tren.
 
 Kebutuhan: Windows 10 (versi 2004+) / 11 64-bit dan koneksi internet. Panduan lengkap, termasuk menyiapkan database, ada di [PANDUAN.md](https://github.com/dnday/Junpro6/blob/main/PANDUAN.md).
 
