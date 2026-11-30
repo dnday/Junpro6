@@ -46,7 +46,7 @@ Aplikasi cuaca pada umumnya hanya menampilkan angka mentah (suhu, kelembapan, cu
 | Akun | Login dengan password lewat Supabase Auth dan menu ganti password; data tiap akun dilindungi Row Level Security |
 | Saran tindakan | Kartu saran per kategori (aktivitas, kesehatan, perlindungan diri) |
 | Riwayat | Semua pengecekan tersimpan, bisa dicari per lokasi dan disaring per status, dengan grafik tren suhu harian dan ekspor ke CSV |
-| Database | PostgreSQL lokal atau database online (Supabase, cukup tempel URI); database dan tabel dibuat otomatis |
+| Database | PostgreSQL online di Supabase, diakses lewat Supabase API (REST + Auth); tabel dibuat dengan skrip di folder `database` |
 | Tampilan | Ikon cuaca, latar langit sesuai cuaca, adegan animasi (hujan, panas, badai, angin, malam), kartu risiko berputar 3D |
 | Aksesibilitas | Kontras teks memenuhi WCAG AA, status tidak hanya ditandai warna, animasi mati jika efek animasi Windows dimatikan |
 
@@ -86,7 +86,7 @@ Aplikasi cuaca pada umumnya hanya menampilkan angka mentah (suhu, kelembapan, cu
 4. Pilih **Cek cuaca**, ketik nama kota lalu pilih dari daftar saran, atau tekan **Lokasi saya**.
 5. Tekan **☆** untuk menyimpan lokasi favorit, dan buka **Riwayat** untuk melihat tren.
 
-Kebutuhan: Windows 10 (versi 2004+) / 11 64-bit dan koneksi internet. Panduan lengkap, termasuk menyiapkan database, ada di [PANDUAN.md](https://github.com/dnday/Junpro6/blob/main/PANDUAN.md).
+Kebutuhan: Windows 10 (versi 2004+) / 11 64-bit dan koneksi internet. Panduan lengkap, termasuk menyiapkan proyek Supabase sendiri, ada di [PANDUAN.md](https://github.com/dnday/Junpro6/blob/main/PANDUAN.md).
 
 ## Aturan risiko
 
@@ -139,7 +139,7 @@ Saran ditampilkan untuk setiap aturan yang terpicu, sesuai level aturan itu send
 
 ### Arsitektur
 
-Tampilan (Windows Forms) memakai lapisan layanan untuk data cuaca dan penilaian risiko, dan lapisan akses data untuk PostgreSQL.
+Tampilan (Windows Forms) memakai lapisan layanan untuk data cuaca dan penilaian risiko, dan lapisan akses data yang berbicara ke Supabase lewat REST API.
 
 ![Arsitektur](docs/diagram/arsitektur.png)
 
@@ -153,7 +153,7 @@ Tampilan (Windows Forms) memakai lapisan layanan untuk data cuaca dan penilaian 
 
 ## Basis data
 
-Enam tabel di PostgreSQL. Database, tabel, dan data awal dibuat otomatis oleh aplikasi.
+Enam tabel di PostgreSQL (Supabase). Tabel dan data awal dibuat dengan `database/swasana_schema.sql`, lalu aturan Row Level Security dipasang dengan `database/supabase_api.sql`.
 
 ![ERD](docs/diagram/erd.png)
 
@@ -185,14 +185,14 @@ Sumber semua diagram (format Mermaid) ada di folder [`docs/diagram`](https://git
 ## Pengujian
 
 - **Pengujian fungsional**: 22 skenario dijalankan otomatis pada aplikasi hasil rilis, mulai dari database kosong; semuanya lulus. Rincian di [PENGUJIAN.md](https://github.com/dnday/Junpro6/blob/main/PENGUJIAN.md).
-- **Pengujian unit**: 61 test (batas aturan risiko, pembacaan data Open-Meteo, koneksi database, ekspor CSV, dan lainnya); semuanya lulus.
+- **Pengujian unit**: 79 test (batas aturan risiko, pembacaan data Open-Meteo dan BMKG, akses Supabase API, ekspor CSV, dan lainnya); semuanya lulus.
 
 ## Teknologi
 
 | Bagian | Teknologi |
 |---|---|
 | Aplikasi | C#, .NET 10, Windows Forms |
-| Basis data | PostgreSQL (lokal) atau Supabase (online), driver Npgsql |
+| Basis data | PostgreSQL di Supabase (online), diakses lewat Supabase REST API dan Auth |
 | Data cuaca | Open-Meteo: Geocoding, Forecast, Air Quality; BMKG: peringatan dini cuaca (CAP) |
 | Lokasi | Layanan lokasi Windows, BigDataCloud (nama tempat), OpenStreetMap Nominatim (cadangan pencarian) |
 | Tampilan | Ikon Meteocons, animasi FluentTransitions |
@@ -232,7 +232,6 @@ Kelompok 6. Ketua kelompok: Marcelinus Dinoglide Yoga Prakoso.
 - Ikon aplikasi: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) oleh Microsoft (MIT)
 - Pencarian lokasi cadangan: [OpenStreetMap Nominatim](https://nominatim.openstreetmap.org) (data © kontributor OpenStreetMap, ODbL)
 - Animasi: [FluentTransitions](https://github.com/awaescher/FluentTransitions) (MIT)
-- Driver PostgreSQL: [Npgsql](https://www.npgsql.org)
 
 ## Lisensi
 

@@ -1,6 +1,6 @@
 # Panduan SWASANA
 
-SWASANA (Sistem Waspada Suasana & Adaptasi Iklim) adalah aplikasi desktop untuk mengecek cuaca terkini lokasi mana pun lewat **Open-Meteo Web API**. Aplikasi menilai tingkat risikonya (**Aman / Waspada / Bahaya**), memberi saran tindakan, dan menyimpan riwayat pengecekan ke **PostgreSQL**.
+SWASANA (Sistem Waspada Suasana & Adaptasi Iklim) adalah aplikasi desktop untuk mengecek cuaca terkini lokasi mana pun lewat **Open-Meteo Web API**. Aplikasi menilai tingkat risikonya (**Aman / Waspada / Bahaya**), memberi saran tindakan, dan menyimpan riwayat pengecekan ke database online (**Supabase**).
 
 ## 1. Kebutuhan
 
@@ -106,15 +106,15 @@ Panel cuaca menampilkan adegan yang mengikuti kondisi cuaca. Contohnya, orang be
 
 | Pesan | Penyebab dan solusi |
 |---|---|
-| *Password PostgreSQL salah* | Masukkan password yang dibuat saat menginstal PostgreSQL. |
-| *Tidak bisa tersambung ke PostgreSQL* | Service PostgreSQL belum jalan. Buka `services.msc` lalu start `postgresql-x64-xx`. |
+| *Username sudah terdaftar dan password salah* | Username itu sudah dipakai. Masukkan password yang benar, atau pilih username lain. Kalau lupa password, lihat **Lupa password** di bagian 3. |
+| *Database online tidak bisa dihubungi* | Tidak ada internet atau layanan Supabase sedang tidak bisa diakses. Periksa koneksi lalu coba lagi. |
 | *Open-Meteo tidak bisa dihubungi* | Tidak ada internet atau koneksi diblokir. |
 | *Akses lokasi ditolak* | Aktifkan *Location* dan *Let desktop apps access your location* di Settings Windows. |
 | *Lokasi "..." tidak ditemukan* | Periksa ejaan, pilih dari daftar saran, atau isi koordinat manual. |
 
 ## 6. Privasi
 
-Koordinat lokasi yang dicek dikirim ke Open-Meteo (data cuaca). Untuk tombol **Lokasi saya**, koordinat juga dikirim ke BigDataCloud untuk mencari nama tempatnya. Riwayat hanya disimpan di database PostgreSQL Anda sendiri.
+Koordinat lokasi yang dicek dikirim ke Open-Meteo (data cuaca). Untuk tombol **Lokasi saya**, koordinat juga dikirim ke BigDataCloud untuk mencari nama tempatnya. Riwayat dan lokasi favorit disimpan di database Supabase proyek ini dan hanya bisa dibaca oleh akun yang membuatnya.
 
 ## 7. Kredit
 
@@ -122,7 +122,7 @@ Koordinat lokasi yang dicek dikirim ke Open-Meteo (data cuaca). Untuk tombol **L
 - Nama tempat dari koordinat: [BigDataCloud](https://www.bigdatacloud.com) reverse geocoding (client API gratis)
 - Ikon cuaca: [Meteocons](https://github.com/basmilius/meteocons) oleh Bas Milius (MIT)
 - Animasi transisi: [FluentTransitions](https://github.com/awaescher/FluentTransitions) (MIT)
-- Driver PostgreSQL: [Npgsql](https://www.npgsql.org) (PostgreSQL License)
+- Database online dan autentikasi: [Supabase](https://supabase.com)
 
 ## 8. Untuk pengembang
 
