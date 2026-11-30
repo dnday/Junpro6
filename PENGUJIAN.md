@@ -1,15 +1,15 @@
 # Pengujian SWASANA (MVP Modul 10)
 
-Pengujian terakhir dilakukan pada 23/11/2026 pagi (sekitar pukul 10.30 WIB, Windows 11) dengan aturan risiko berbasis BMKG dan jurnal. T01 dan T02 dijalankan pada PostgreSQL 18 lokal; T03 sampai T22 memakai database online Supabase dengan akun baru `penguji_2311`. Pembuatan database dan tabel otomatis diuji pada pengujian sebelumnya (database lokal dikosongkan dulu). Karena memakai cuaca sungguhan, nilai suhu dan status di bawah mengikuti kondisi saat pengujian.
+Pengujian terakhir dilakukan pada 23/11/2026 pagi (sekitar pukul 10.30 WIB, Windows 11) dengan aturan risiko berbasis BMKG dan jurnal. Tabel fungsional di bawah dijalankan pada versi 1.3.x dengan database online Supabase dan akun baru `penguji_2311`. Sejak versi 1.4.0 aplikasi memakai Supabase API dengan login password dan form koneksi database sudah dihapus, sehingga T01 sampai T03 tidak berlaku lagi dan skenario login (T04, T05) perlu dijalankan ulang dengan password. Karena memakai cuaca sungguhan, nilai suhu dan status di bawah mengikuti kondisi saat pengujian.
 Langkah-langkahnya dijalankan otomatis lewat UI Automation. Bukti screenshot ada di folder [`docs/pengujian/`](docs/pengujian/).
 
 ## 1. Pengujian fungsional (black box)
 
 | ID | Fitur | Skenario / input | Hasil yang diharapkan | Hasil aktual | Status |
 |---|---|---|---|---|---|
-| T01 | Koneksi database | Password PostgreSQL salah | Pesan di form menjelaskan password salah | *"Password PostgreSQL salah. Pakai password yang dibuat saat menginstal PostgreSQL."* | Lulus |
-| T02 | Koneksi database | Port diisi `abc` | Pesan validasi di form | *"Host, database, dan username wajib diisi, dan port harus berupa angka (biasanya 5432)."* | Lulus |
-| T03 | Koneksi database | Exe dengan database online bawaan dibuka | Langsung tersambung, jendela login terbuka | Jendela login terbuka | Lulus |
+| T01 | Koneksi database | Password PostgreSQL salah | Pesan di form menjelaskan password salah | Tidak berlaku sejak v1.4.0 (tidak ada koneksi database langsung) | - |
+| T02 | Koneksi database | Port diisi `abc` | Pesan validasi di form | Tidak berlaku sejak v1.4.0 (form koneksi dihapus) | - |
+| T03 | Koneksi database | Exe dibuka | Langsung tersambung ke Supabase, jendela login terbuka | Jendela login terbuka (diuji pada v1.3.x) | Lulus |
 | T04 | Login | Username kosong | Pesan validasi di form | *"Isi username dulu untuk masuk."* | Lulus |
 | T05 | Login | Username baru `penguji_2311`, pilih **Yes** pada konfirmasi | Konfirmasi akun baru muncul; user didaftarkan, menu utama terbuka | *"Halo, penguji_2311"* | Lulus |
 | T06 | Menu | Klik **Tentang SWASANA** | Info aplikasi tampil | MessageBox Tentang | Lulus |
@@ -43,7 +43,7 @@ Diuji manual (di luar skrip otomatis):
 
 ## 2. Pengujian unit (xUnit)
 
-Perintah: `dotnet test Swasana.Tests` → **72 lulus, 0 gagal**.
+Perintah: `dotnet test Swasana.Tests` → **79 lulus, 0 gagal** (versi 1.4.1).
 
 | Test | Yang diuji |
 |---|---|
@@ -60,18 +60,21 @@ Perintah: `dotnet test Swasana.Tests` → **72 lulus, 0 gagal**.
 | `KategoriAqi_BatasUsAqi`, `KategoriUv_SkalaWho` | Batas kategori kualitas udara (50/100/150/200) dan indeks UV (3/6/8/11) |
 | `NilaiAturan_MenampilkanNilaiYangDinilai`, `WarnaLangit_MalamTidakDipengaruhiKodeCuaca` | Nilai yang dinilai tiap aturan ditampilkan; langit malam sama untuk semua kode cuaca |
 | `BuatCsv_*` | Ekspor riwayat: header dan satu baris per data; nama lokasi dengan koma atau tanda kutip diberi kutip, awalan `=` diamankan dari rumus Excel |
-| `BacaUri_*` | URI koneksi Supabase dipecah ke host, port, database, dan username; password placeholder `[YOUR-...]` diabaikan, password dengan karakter khusus didekode, dan teks yang bukan URI menghasilkan null |
+| `KeDataSet_*`, `Nilai_FilterTidakBisaDisisipi` | Jawaban JSON Supabase diubah menjadi tabel data (relasi diratakan, null jadi `DBNull`, array kosong tetap punya tabel); nilai filter tidak bisa disisipi parameter tambahan |
+| `UsernameValid`, `HitungTren_SaringKotaDanMaksMinPerHari` | Aturan username (3-30 karakter) dan perhitungan grafik tren: suhu maks/min per hari, disaring per kota |
+| `Baca_ObjekTunggalDanArray` | Data gempa BMKG terbaca baik untuk satu gempa maupun daftar gempa |
+| `Status_HanyaSaatTidakAmanDanBerubah`, `Gempa_HanyaM5BaruSetelahTerakhirDilihat` | Notifikasi Windows hanya muncul saat status favorit berubah menjadi tidak Aman dan untuk gempa M5+ yang baru |
+| `Aman_HanyaSaranUmum`, `TiapAturanTerpicu_SesuaiLevelnyaSendiri_BahayaDulu` | Saran tindakan: status Aman hanya memberi saran umum; tiap aturan yang terpicu memberi saran sesuai levelnya, Bahaya lebih dulu |
 | `BacaCap_MembacaInfoDanPolygon`, `DiDalam_RayCasting` (3 kasus) | Dokumen CAP peringatan dini BMKG terbaca (kejadian, keparahan, waktu berakhir, polygon); titik di dalam/luar polygon wilayah peringatan |
 | `Pilih_HanyaPeringatanYangMasihBerlaku`, `CariAsync_LuarIndonesiaTanpaInternet` | Peringatan kedaluwarsa atau di luar wilayah diabaikan; lokasi di luar Indonesia tidak mengakses BMKG |
 | `PeringatanBmkgRule_KeparahanCap` (5 kasus) | Tanpa peringatan → Aman; Minor/Moderate → Waspada; Severe/Extreme → Bahaya |
-| `PilihSsl_OnlineWajibTerenkripsi` | Host lokal (`localhost`, `127.0.0.1`) memakai SSL `Prefer`; server online memakai `Require` |
 
 ## 3. Pengujian instalasi dan aksesibilitas
 
 | Aspek | Hasil |
 |---|---|
-| Jalankan `Swasana.exe` tanpa pengaturan sebelumnya | Exe tanpa database bawaan langsung membuka **Koneksi database**; exe yang membawa database online bawaan langsung membuka halaman **Masuk** |
-| .NET tidak perlu diinstal | Ya, runtime sudah ikut di dalam exe (self-contained, ±59 MB) |
-| Database tidak perlu dibuat manual | Ya, dibuat otomatis (T03) |
+| Jalankan `Swasana.exe` tanpa pengaturan sebelumnya | Langsung membuka halaman **Masuk**; tidak ada pengaturan database yang perlu diisi |
+| .NET tidak perlu diinstal | Ya, runtime sudah ikut di dalam exe (self-contained, ±58 MB) |
+| Database tidak perlu disiapkan pengguna | Ya, aplikasi langsung tersambung ke Supabase (T03) |
 | Kontras teks (WCAG AA ≥ 4,5:1) | Dihitung dari nilai warna: teks putih di langit cerah 5,0:1, mendung 5,8:1, hujan 7,1:1, malam 10,5:1; status Aman 5,1:1, Waspada 6,7:1, Bahaya 5,6:1 |
 | Reduced motion | Semua animasi berhenti kalau *Animation effects* Windows dimatikan |
